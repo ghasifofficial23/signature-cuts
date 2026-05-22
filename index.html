@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SIGNATURE CUTS — Premium Barbershop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════
+   RESET & ROOT
+═══════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black: #0a0805;
+  --dark: #120f0a;
+  --brown: #1e1510;
+  --gold: #c9a84c;
+  --gold-light: #e8c97e;
+  --gold-dim: #7a6030;
+  --cream: #f5efe6;
+  --cream-dim: #c8b99a;
+  --white: #ffffff;
+  --red: #8b1a1a;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-elegant: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ═══════════════════════════════════════════
+   CUSTOM CURSOR
+═══════════════════════════════════════════ */
+.cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease-out, width 0.3s, height 0.3s, opacity 0.3s;
+  opacity: 0.6;
+}
+.cursor.hover { width: 20px; height: 20px; }
+.cursor-ring.hover { width: 60px; height: 60px; opacity: 0.3; }
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 24px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.4s, padding 0.4s;
+}
+nav.scrolled {
+  background: rgba(10,8,5,0.95);
+  backdrop-filter: blur(12px);
+  padding: 16px 60px;
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--cream); }
+.nav-links { display: flex; gap: 40px; list-style: none; }
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--gold);
+  padding: 12px 28px;
+  border: none;
+  cursor: none;
+  transition: background 0.3s, transform 0.2s;
+}
+.nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+#hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-video-wrap {
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  will-change: transform;
+}
+
+#heroCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+  will-change: opacity;
+  z-index: 1;
+}
+
+.hero-video-placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  background: 
+    radial-gradient(ellipse at 30% 50%, rgba(139,90,43,0.4) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 30%, rgba(201,168,76,0.15) 0%, transparent 50%),
+    linear-gradient(160deg, #1a0f05 0%, #0a0805 40%, #1e1208 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+/* Animated razor illustration */
+.razor-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.razor-beam {
+  position: absolute;
+  top: 50%; left: -10%;
+  width: 120%; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4), rgba(201,168,76,0.8), rgba(201,168,76,0.4), transparent);
+  transform-origin: left center;
+  animation: razorSlice 4s ease-in-out infinite;
+}
+.razor-beam:nth-child(2) { top: 40%; animation-delay: 1.3s; opacity: 0.5; height: 1px; }
+.razor-beam:nth-child(3) { top: 60%; animation-delay: 2.6s; opacity: 0.3; }
+
+@keyframes razorSlice {
+  0%,100% { transform: translateX(-100%) rotate(-2deg); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(10%) rotate(2deg); opacity: 0; }
+}
+
+.hero-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  animation: gridPulse 6s ease-in-out infinite;
+}
+@keyframes gridPulse {
+  0%,100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(to bottom, rgba(10,8,5,0.15) 0%, rgba(10,8,5,0.55) 100%),
+    radial-gradient(ellipse at center, transparent 45%, rgba(10,8,5,0.35) 80%, rgba(10,8,5,0.65) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+.hero-bottom-fade {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 200px;
+  background: linear-gradient(to bottom, transparent, var(--black));
+  z-index: 3;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 900px;
+  padding: 0 40px;
+}
+
+.hero-badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  padding: 8px 20px;
+  margin-bottom: 32px;
+  animation: fadeUp 1s ease 0.2s both;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(72px, 12vw, 160px);
+  line-height: 0.9;
+  letter-spacing: 4px;
+  color: var(--cream);
+  animation: fadeUp 1s ease 0.4s both;
+  position: relative;
+}
+.hero-title .gold { color: var(--gold); }
+.hero-title .outline {
+  -webkit-text-stroke: 1px var(--gold-dim);
+  color: transparent;
+}
+
+.hero-subtitle {
+  font-family: var(--font-elegant);
+  font-size: clamp(16px, 2vw, 22px);
+  font-style: italic;
+  color: var(--cream-dim);
+  margin-top: 24px;
+  letter-spacing: 2px;
+  animation: fadeUp 1s ease 0.6s both;
+}
+
+.hero-cta-group {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 48px;
+  animation: fadeUp 1s ease 0.8s both;
+}
+.btn-primary {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--gold);
+  padding: 18px 48px;
+  border: none;
+  cursor: none;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold-light);
+  transform: translateX(-100%);
+  transition: transform 0.3s;
+}
+.btn-primary:hover::before { transform: translateX(0); }
+.btn-primary span { position: relative; z-index: 1; }
+.btn-secondary {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: transparent;
+  padding: 18px 48px;
+  border: 1px solid var(--gold-dim);
+  cursor: none;
+  transition: all 0.3s;
+}
+.btn-secondary:hover { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 40px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  text-align: center;
+  animation: fadeUp 1s ease 1.2s both;
+}
+.scroll-line {
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, transparent, var(--gold));
+  margin: 8px auto 0;
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { transform: scaleY(1); opacity: 1; }
+  50% { transform: scaleY(0.5); opacity: 0.4; }
+}
+.scroll-label {
+  font-family: var(--font-body);
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION COMMONS
+═══════════════════════════════════════════ */
+section { position: relative; }
+
+.section-label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 32px; height: 1px;
+  background: var(--gold);
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 6vw, 76px);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--cream);
+}
+.section-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.divider {
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin: 24px 0;
+}
+
+/* ═══════════════════════════════════════════
+   OFFERS / 3D FLIP BOOK
+═══════════════════════════════════════════ */
+#offers {
+  padding: 120px 0;
+  background: var(--dark);
+  overflow: hidden;
+}
+
+.offers-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.offers-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 80px;
+}
+
+/* Book Container */
+.book-scene {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 2000px;
+  padding: 60px 0;
+  position: relative;
+}
+
+.book {
+  position: relative;
+  width: 520px;
+  height: 380px;
+  transform-style: preserve-3d;
+  transform: rotateY(-10deg) rotateX(5deg);
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  cursor: none;
+}
+.book:hover {
+  transform: rotateY(-5deg) rotateX(2deg) scale(1.02);
+}
+
+/* Book cover */
+.book-cover {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1e1510, #2d1f0f, #1a1008);
+  border-radius: 4px 12px 12px 4px;
+  box-shadow:
+    -8px 8px 30px rgba(0,0,0,0.8),
+    inset -2px 0 8px rgba(0,0,0,0.5),
+    0 0 60px rgba(201,168,76,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 20;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  border: 1px solid rgba(201,168,76,0.2);
+}
+.book-cover.open {
+  transform: rotateY(-160deg);
+}
+.book-cover-text {
+  font-family: var(--font-display);
+  font-size: 32px;
+  letter-spacing: 6px;
+  color: var(--gold);
+  text-align: center;
+  line-height: 1.3;
+}
+.book-cover-sub {
+  font-family: var(--font-elegant);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--cream-dim);
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+.book-cover-ornament {
+  font-size: 40px;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 0 10px rgba(201,168,76,0.5));
+}
+
+/* Book spine */
+.book-spine {
+  position: absolute;
+  left: -20px; top: 0; bottom: 0;
+  width: 20px;
+  background: linear-gradient(90deg, #0d0905, #2d1f0f);
+  border-radius: 4px 0 0 4px;
+  z-index: 15;
+  box-shadow: -4px 4px 20px rgba(0,0,0,0.6);
+}
+
+/* Pages */
+.pages-container {
+  position: absolute;
+  inset: 4px;
+  border-radius: 2px 10px 10px 2px;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  padding: 40px;
+  background: linear-gradient(135deg, #fdf8f0, #f5ede0);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  display: none;
+  flex-direction: column;
+  cursor: none;
+  border-left: 3px solid rgba(201,168,76,0.3);
+}
+.page.active { display: flex; }
+.page.flipping { animation: pageFlip 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
+.page.flipping-back { animation: pageFlipBack 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
+
+@keyframes pageFlip {
+  0% { transform: rotateY(0deg); }
+  50% { transform: rotateY(-90deg); z-index: 30; }
+  100% { transform: rotateY(-180deg); display: none; }
+}
+@keyframes pageFlipBack {
+  0% { transform: rotateY(-180deg); }
+  50% { transform: rotateY(-90deg); z-index: 30; }
+  100% { transform: rotateY(0deg); }
+}
+
+.page-number {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.page-service-name {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 8px;
+}
+.page-service-price {
+  font-family: var(--font-display);
+  font-size: 52px;
+  color: var(--gold-dim);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+.page-service-price span {
+  font-family: var(--font-elegant);
+  font-size: 20px;
+  color: var(--brown);
+}
+.page-service-desc {
+  font-family: var(--font-elegant);
+  font-size: 14px;
+  color: #4a3520;
+  line-height: 1.7;
+  flex: 1;
+}
+.page-features {
+  list-style: none;
+  margin: 16px 0;
+}
+.page-features li {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: #5a4030;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(139,90,43,0.1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.page-features li::before {
+  content: '✦';
+  color: var(--gold-dim);
+  font-size: 8px;
+}
+.book-select-btn {
+  margin-top: 20px;
+  background: var(--black);
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  padding: 12px 24px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: none;
+  transition: all 0.3s;
+  align-self: flex-start;
+}
+.book-select-btn:hover { background: var(--gold); color: var(--black); }
+
+/* Book nav */
+.book-nav {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  justify-content: center;
+  align-items: center;
+}
+.book-arrow {
+  width: 48px; height: 48px;
+  border: 1px solid var(--gold-dim);
+  background: transparent;
+  color: var(--gold);
+  cursor: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  font-size: 18px;
+}
+.book-arrow:hover { background: var(--gold); color: var(--black); }
+.book-page-indicator {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--gold-dim);
+  min-width: 60px;
+  text-align: center;
+}
+
+/* Page shadow effect */
+.page-shadow {
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 30px;
+  background: linear-gradient(to right, transparent, rgba(0,0,0,0.1));
+  pointer-events: none;
+  z-index: 25;
+}
+
+/* ═══════════════════════════════════════════
+   BOOKING FORM
+═══════════════════════════════════════════ */
+#booking {
+  padding: 100px 0;
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+
+#booking::before {
+  content: 'BOOK';
+  position: absolute;
+  top: -20px; right: -20px;
+  font-family: var(--font-display);
+  font-size: 280px;
+  color: rgba(201,168,76,0.03);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.booking-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.booking-form {
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+}
+.form-input, .form-select, .form-textarea {
+  background: rgba(201,168,76,0.04);
+  border: 1px solid rgba(201,168,76,0.15);
+  color: var(--cream);
+  padding: 16px 20px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s, background 0.3s;
+  -webkit-appearance: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.08);
+}
+.form-select option { background: var(--dark); color: var(--cream); }
+.form-textarea { resize: none; height: 100px; }
+
+.selected-service-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid var(--gold-dim);
+  padding: 8px 16px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.tag-remove {
+  cursor: none;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+.tag-remove:hover { opacity: 1; }
+
+.form-submit {
+  grid-column: 1 / -1;
+  background: var(--gold);
+  border: none;
+  color: var(--black);
+  padding: 20px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  cursor: none;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.form-submit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold-light);
+  transform: translateX(-100%);
+  transition: transform 0.3s;
+}
+.form-submit:hover::after { transform: translateX(0); }
+.form-submit span { position: relative; z-index: 1; }
+
+/* ═══════════════════════════════════════════
+   BARBERS CAROUSEL
+═══════════════════════════════════════════ */
+#barbers {
+  padding: 0;
+  background: var(--dark);
+  overflow: hidden;
+  position: relative;
+}
+
+.barbers-scene {
+  position: relative;
+  height: 90vh;
+  min-height: 600px;
+  display: flex;
+  align-items: stretch;
+}
+
+.barbers-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0d0905 0%, #1e1510 50%, #0d0905 100%);
+}
+.barbers-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 40px,
+    rgba(201,168,76,0.02) 40px,
+    rgba(201,168,76,0.02) 41px
+  );
+}
+
+.barbers-track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.barber-slide {
+  min-width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.barber-image-side {
+  height: 90vh;
+  min-height: 600px;
+  position: relative;
+  overflow: hidden;
+}
+
+.barber-image-placeholder {
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.barber-silhouette {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.barber-gradient-bg {
+  position: absolute;
+  inset: 0;
+  transition: background 0.8s;
+}
+
+.barber-gradient-1 { background: radial-gradient(ellipse at 60% 80%, rgba(139,90,43,0.5) 0%, rgba(30,21,16,0.95) 70%); }
+.barber-gradient-2 { background: radial-gradient(ellipse at 60% 80%, rgba(139,26,26,0.4) 0%, rgba(30,21,16,0.95) 70%); }
+.barber-gradient-3 { background: radial-gradient(ellipse at 60% 80%, rgba(43,90,139,0.3) 0%, rgba(30,21,16,0.95) 70%); }
+
+/* SVG barber figure */
+.barber-figure {
+  position: absolute;
+  bottom: 0;
+  height: 85%;
+  width: auto;
+  filter: drop-shadow(0 0 40px rgba(201,168,76,0.2));
+  animation: barberFloat 6s ease-in-out infinite;
+}
+@keyframes barberFloat {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.barber-number {
+  position: absolute;
+  top: 40px; left: 40px;
+  font-family: var(--font-display);
+  font-size: 140px;
+  color: rgba(201,168,76,0.06);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.barber-info-side {
+  padding: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+.barber-role {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.barber-role::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--gold);
+}
+.barber-name {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 6vw, 88px);
+  line-height: 0.9;
+  letter-spacing: 2px;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+.barber-name-last {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 6vw, 88px);
+  color: var(--gold);
+  display: block;
+}
+.barber-tagline {
+  font-family: var(--font-elegant);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--cream-dim);
+  margin: 20px 0 32px;
+  line-height: 1.6;
+}
+.barber-stats {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+.stat { display: flex; flex-direction: column; gap: 4px; }
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 40px;
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+}
+.barber-specialties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+.specialty-tag {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 6px 14px;
+}
+.barber-book-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--gold);
+  padding: 16px 36px;
+  border: none;
+  cursor: none;
+  transition: all 0.3s;
+  align-self: flex-start;
+}
+.barber-book-btn:hover { background: var(--gold-light); transform: translateX(4px); }
+
+/* Carousel arrows */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 60px; height: 60px;
+  border: 1px solid rgba(201,168,76,0.3);
+  background: rgba(10,8,5,0.7);
+  backdrop-filter: blur(8px);
+  color: var(--gold);
+  cursor: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  transition: all 0.3s;
+}
+.carousel-arrow:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+.carousel-prev { left: 30px; }
+.carousel-next { right: 30px; }
+
+/* Carousel dots */
+.carousel-dots {
+  position: absolute;
+  bottom: 40px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+}
+.dot {
+  width: 24px; height: 2px;
+  background: rgba(201,168,76,0.3);
+  transition: all 0.3s;
+  cursor: none;
+}
+.dot.active { background: var(--gold); width: 40px; }
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════════ */
+#testimonials {
+  padding: 120px 0;
+  background: var(--black);
+  overflow: hidden;
+  position: relative;
+}
+
+#testimonials::before {
+  content: '"';
+  position: absolute;
+  top: -60px; left: -20px;
+  font-family: var(--font-serif);
+  font-size: 500px;
+  color: rgba(201,168,76,0.03);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.testimonials-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 60px;
+}
+
+.testimonial-card {
+  background: rgba(201,168,76,0.03);
+  border: 1px solid rgba(201,168,76,0.1);
+  padding: 40px 32px;
+  position: relative;
+  transition: all 0.4s;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+.testimonial-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.testimonial-card:hover {
+  border-color: rgba(201,168,76,0.3);
+  transform: translateY(-8px) rotateX(2deg);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 0 40px rgba(201,168,76,0.05);
+}
+.testimonial-card:hover::before { opacity: 1; }
+
+.testimonial-quote {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  color: var(--gold);
+  opacity: 0.4;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.testimonial-text {
+  font-family: var(--font-elegant);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--cream-dim);
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.author-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dim), var(--brown));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.3);
+  flex-shrink: 0;
+}
+.author-info { display: flex; flex-direction: column; gap: 2px; }
+.author-name {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cream);
+}
+.author-detail {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+}
+.testimonial-stars {
+  color: var(--gold);
+  font-size: 12px;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer {
+  background: var(--dark);
+  border-top: 1px solid rgba(201,168,76,0.1);
+  padding: 80px 60px 40px;
+}
+.footer-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 32px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.footer-tagline {
+  font-family: var(--font-elegant);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--cream-dim);
+  line-height: 1.7;
+  max-width: 280px;
+}
+.footer-heading {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-links a {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--cream-dim);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-copy {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--gold-dim);
+  letter-spacing: 1px;
+}
+
+/* ═══════════════════════════════════════════
+   PARALLAX & SCROLL ANIMATIONS
+═══════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* Gold line dividers */
+.gold-rule {
+  border: none;
+  border-top: 1px solid rgba(201,168,76,0.15);
+  margin: 0;
+}
+
+/* Notification toast */
+.toast {
+  position: fixed;
+  bottom: 40px; right: 40px;
+  background: var(--dark);
+  border: 1px solid var(--gold);
+  color: var(--cream);
+  padding: 20px 28px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  z-index: 1000;
+  transform: translateX(150%);
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  max-width: 320px;
+}
+.toast.show { transform: translateX(0); }
+.toast-title {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  nav { padding: 20px 30px; }
+  .nav-links { display: none; }
+  .barber-slide { grid-template-columns: 1fr; }
+  .barber-image-side { height: 45vh; }
+  .barber-info-side { padding: 40px 30px; }
+  .testimonials-grid { grid-template-columns: 1fr; max-width: 500px; margin: 60px auto 0; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .booking-form { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: 1; }
+  .offers-header { flex-direction: column; gap: 24px; align-items: flex-start; }
+  .book { width: 90vw; max-width: 420px; height: 360px; }
+}
+
+@media (max-width: 640px) {
+  nav { padding: 16px 20px; }
+  .nav-cta { display: none; }
+  .hero-cta-group { flex-direction: column; align-items: center; }
+  .offers-inner, .booking-inner, .testimonials-inner { padding: 0 20px; }
+  footer { padding: 60px 20px 32px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+  .carousel-arrow { display: none; }
+  .barbers-scene { height: auto; min-height: auto; }
+  .barber-stats { flex-wrap: wrap; gap: 20px; }
+}
+
+/* ── ENHANCED BARBER & BOOK RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .barbers-scene { height: auto; min-height: auto; }
+  .barber-image-side { min-height: 300px; }
+  .barber-name, .barber-name-last { font-size: clamp(36px, 5vw, 60px); }
+  .barber-number { font-size: 100px; }
+}
+@media (max-width: 768px) {
+  .barber-image-side { height: 35vh; min-height: 250px; }
+  .barber-info-side { padding: 32px 24px; }
+  .barber-name, .barber-name-last { font-size: clamp(28px, 8vw, 44px); }
+  .barber-tagline { font-size: 15px; margin: 12px 0 24px; }
+  .stat-number { font-size: 32px; }
+  .testimonials-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .barber-image-side { height: 30vh; min-height: 200px; }
+  .barber-info-side { padding: 24px 20px; }
+  .barber-name, .barber-name-last { font-size: clamp(24px, 8vw, 36px); }
+  .barber-tagline { font-size: 14px; margin: 10px 0 20px; }
+  .stat-number { font-size: 24px; }
+  .barber-book-btn { width: 100%; justify-content: center; }
+  .specialty-tag { font-size: 9px; padding: 4px 10px; }
+  .book { max-width: 340px; height: 320px; }
+  .page { padding: 24px; }
+  .page-service-name { font-size: 22px; }
+  .page-service-price { font-size: 40px; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── CURSOR ── -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast">
+  <div class="toast-title">Service Selected</div>
+  <div id="toastMsg">Scroll down to complete your booking</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NAV
+══════════════════════════════════════════ -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">SIGNATURE<span> CUTS</span></a>
+  <ul class="nav-links">
+    <li><a href="#offers">Services</a></li>
+    <li><a href="#booking">Book</a></li>
+    <li><a href="#barbers">Our Barbers</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-video-wrap" id="heroParallax">
+    <!-- Canvas for preloaded JPG frames -->
+    <canvas id="heroCanvas"></canvas>
+    
+    <!-- CSS Fallback Razor Scene -->
+    <div class="hero-video-placeholder" id="heroFallback">
+      <div class="razor-scene">
+        <div class="razor-beam"></div>
+        <div class="razor-beam"></div>
+        <div class="razor-beam"></div>
+      </div>
+      <div class="hero-grid-lines"></div>
+    </div>
+  </div>
+  <div class="hero-vignette"></div>
+  <div class="hero-bottom-fade"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">✦ Est. 2012 · Premium Grooming ✦</div>
+    <h1 class="hero-title">
+      <div>SIGNATURE</div>
+      <div class="outline">CUTS</div>
+    </h1>
+    <p class="hero-subtitle">Where every cut tells a story of craft &amp; character</p>
+    <div class="hero-cta-group">
+      <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+        <span>Reserve Your Seat</span>
+      </button>
+      <button class="btn-secondary" onclick="document.getElementById('offers').scrollIntoView({behavior:'smooth'})">
+        View Services
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <div class="scroll-label">Scroll</div>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     OFFERS — 3D FLIP BOOK
+══════════════════════════════════════════ -->
+<section id="offers">
+  <div class="offers-inner">
+    <div class="offers-header">
+      <div>
+        <div class="section-label reveal">Our Offerings</div>
+        <h2 class="section-title reveal reveal-delay-1">The <em>Art</em> of<br>Grooming</h2>
+        <div class="divider reveal reveal-delay-2"></div>
+      </div>
+      <p class="reveal reveal-delay-2" style="font-family:var(--font-elegant);font-style:italic;font-size:16px;color:var(--cream-dim);max-width:300px;text-align:right;line-height:1.7">
+        Flip through our service menu. Click any service to book it instantly.
+      </p>
+    </div>
+
+    <div class="book-scene reveal reveal-delay-1">
+      <div class="book" id="serviceBook">
+        <div class="book-spine"></div>
+        <div class="pages-container">
+          <div class="page active" id="page-0" data-service="Classic Haircut" data-price="Rs. 800">
+            <div class="page-number">01 / 06</div>
+            <div class="page-service-name">Classic Haircut</div>
+            <div class="page-service-price">800 <span>PKR</span></div>
+            <div class="page-service-desc">A timeless cut tailored to your face shape. Our signature service — precise, clean, unforgettable.</div>
+            <ul class="page-features">
+              <li>Consultation & styling advice</li>
+              <li>Scissor or clipper work</li>
+              <li>Hot towel finish</li>
+              <li>Styling product applied</li>
+            </ul>
+            <button class="book-select-btn" onclick="selectService('Classic Haircut', 'Rs. 800')">Select This Service →</button>
+          </div>
+          <div class="page" id="page-1" data-service="Royal Shave" data-price="Rs. 600">
+            <div class="page-number">02 / 06</div>
+            <div class="page-service-name">Royal Shave</div>
+            <div class="page-service-price">600 <span>PKR</span></div>
+            <div class="page-service-desc">Traditional straight razor shave with pre-shave oils, hot towels, and aftershave balm. An experience, not just a shave.</div>
+            <ul class="page-features">
+              <li>Hot towel preparation</li>
+              <li>Straight razor technique</li>
+              <li>Aftershave & moisturiser</li>
+              <li>Face massage included</li>
+            </ul>
+            <button class="book-select-btn" onclick="selectService('Royal Shave', 'Rs. 600')">Select This Service →</button>
+          </div>
+          <div class="page" id="page-2" data-service="Beard Sculpt" data-price="Rs. 700">
+            <div class="page-number">03 / 06</div>
+            <div class="page-service-name">Beard Sculpt</div>
+            <div class="page-service-price">700 <span>PKR</span></div>
+            <div class="page-service-desc">Precision beard shaping and detailing. We work with your natural growth to create structure that frames your face.</div>
+            <ul class="page-features">
+              <li>Shape & line-up</li>
+              <li>Beard conditioning oil</li>
+              <li>Neck & cheek cleanup</li>
+              <li>Defining with straight razor</li>
+            </ul>
+            <button class="book-select-btn" onclick="selectService('Beard Sculpt', 'Rs. 700')">Select This Service →</button>
+          </div>
+          <div class="page" id="page-3" data-service="The Full Package" data-price="Rs. 1,800">
+            <div class="page-number">04 / 06</div>
+            <div class="page-service-name">The Full Package</div>
+            <div class="page-service-price">1,800 <span>PKR</span></div>
+            <div class="page-service-desc">Haircut + Royal Shave + Beard Sculpt. The complete gentleman's grooming experience. Our most-requested bundle.</div>
+            <ul class="page-features">
+              <li>Everything in Classic Cut</li>
+              <li>Everything in Royal Shave</li>
+              <li>Everything in Beard Sculpt</li>
+              <li>Complimentary chai ☕</li>
+            </ul>
+            <button class="book-select-btn" onclick="selectService('The Full Package', 'Rs. 1,800')">Select This Service →</button>
+          </div>
+          <div class="page" id="page-4" data-service="Hair Color" data-price="Rs. 2,500">
+            <div class="page-number">05 / 06</div>
+            <div class="page-service-name">Hair Color</div>
+            <div class="page-service-price">2,500 <span>PKR</span></div>
+            <div class="page-service-desc">Professional hair coloring using premium products. From natural grey coverage to bold modern tones — we do it all.</div>
+            <ul class="page-features">
+              <li>Consultation & patch test</li>
+              <li>Premium color brands</li>
+              <li>Wash & conditioning</li>
+              <li>Style finish included</li>
+            </ul>
+            <button class="book-select-btn" onclick="selectService('Hair Color', 'Rs. 2,500')">Select This Service →</button>
+          </div>
+          <div class="page" id="page-5" data-service="Kids Cut" data-price="Rs. 500">
+            <div class="page-number">06 / 06</div>
+            <div class="page-service-name">Kids Cut</div>
+            <div class="page-service-price">500 <span>PKR</span></div>
+            <div class="page-service-desc">Gentle, patient haircuts for children under 12. Our barbers know how to make the experience fun and stress-free.</div>
+            <ul class="page-features">
+              <li>Patient, experienced barbers</li>
+              <li>Any style requested</li>
+              <li>Fun & relaxed atmosphere</li>
+              <li>Complimentary candy 🍭</li>
+            </ul>
+            <button class="book-select-btn" onclick="selectService('Kids Cut', 'Rs. 500')">Select This Service →</button>
+          </div>
+        </div>
+        <div class="page-shadow"></div>
+        <div class="book-cover" id="bookCover">
+          <div class="book-cover-ornament">✂</div>
+          <div class="book-cover-text">SERVICE<br>MENU</div>
+          <div class="book-cover-sub">Tap to open</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-nav">
+      <button class="book-arrow" id="bookPrev" onclick="turnPage(-1)">←</button>
+      <div class="book-page-indicator" id="bookIndicator">1 / 6</div>
+      <button class="book-arrow" id="bookNext" onclick="turnPage(1)">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     BOOKING FORM
+══════════════════════════════════════════ -->
+<section id="booking">
+  <div class="booking-inner">
+    <div class="section-label reveal">Reserve Your Spot</div>
+    <h2 class="section-title reveal reveal-delay-1">Book Your<br><em>Session</em></h2>
+    <div class="divider reveal reveal-delay-2"></div>
+
+    <div class="booking-form reveal reveal-delay-2" id="bookingForm">
+      <div class="form-group full" id="selectedServiceGroup" style="display:none">
+        <div class="form-label">Selected Service</div>
+        <div id="selectedServiceTag"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="fname">First Name</label>
+        <input class="form-input" type="text" id="fname" placeholder="Ahmed" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="lname">Last Name</label>
+        <input class="form-input" type="text" id="lname" placeholder="Khan" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="phone">Phone Number</label>
+        <input class="form-input" type="tel" id="phone" placeholder="+92 300 0000000" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="service">Service</label>
+        <select class="form-select" id="serviceSelect">
+          <option value="">— Choose a service —</option>
+          <option>Classic Haircut · Rs. 800</option>
+          <option>Royal Shave · Rs. 600</option>
+          <option>Beard Sculpt · Rs. 700</option>
+          <option>The Full Package · Rs. 1,800</option>
+          <option>Hair Color · Rs. 2,500</option>
+          <option>Kids Cut · Rs. 500</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="barber">Choose Barber</label>
+        <select class="form-select" id="barberSelect">
+          <option value="">— Any barber —</option>
+          <option>Rizwan "The Blade" Malik</option>
+          <option>Kamran "The Sculptor" Shah</option>
+          <option>Daniyal "The Artist" Mirza</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="bdate">Preferred Date</label>
+        <input class="form-input" type="date" id="bdate" />
+      </div>
+      <div class="form-group full">
+        <label class="form-label" for="notes">Special Requests</label>
+        <textarea class="form-textarea" id="notes" placeholder="Any specific requests, style preferences, or notes for your barber..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitBooking()">
+        <span>Confirm Appointment →</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     BARBERS CAROUSEL
+══════════════════════════════════════════ -->
+<section id="barbers">
+  <div class="barbers-scene">
+    <div class="barbers-bg">
+      <div class="barbers-bg-pattern"></div>
+    </div>
+
+    <div class="barbers-track" id="barbersTrack">
+
+      <!-- Barber 1 -->
+      <div class="barber-slide">
+        <div class="barber-image-side">
+          <div class="barber-image-placeholder">
+            <div class="barber-gradient-bg barber-gradient-1"></div>
+            <div class="barber-number">01</div>
+            <!-- SVG barber silhouette -->
+            <svg class="barber-figure" viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#c9a84c;stop-opacity:0.9"/>
+                  <stop offset="100%" style="stop-color:#7a6030;stop-opacity:0.7"/>
+                </linearGradient>
+              </defs>
+              <!-- Body -->
+              <ellipse cx="150" cy="500" rx="100" ry="30" fill="rgba(0,0,0,0.3)"/>
+              <!-- Legs -->
+              <rect x="110" y="360" width="28" height="130" rx="14" fill="url(#g1)" opacity="0.8"/>
+              <rect x="162" y="360" width="28" height="130" rx="14" fill="url(#g1)" opacity="0.8"/>
+              <!-- Torso / Coat -->
+              <path d="M85 220 L70 370 Q90 380 110 370 L120 280 L150 300 L180 280 L190 370 Q210 380 230 370 L215 220 Z" fill="url(#g1)" opacity="0.85"/>
+              <!-- White shirt detail -->
+              <path d="M135 230 L150 300 L165 230 L155 225 L145 225 Z" fill="rgba(245,239,230,0.4)"/>
+              <!-- Arms -->
+              <path d="M85 230 Q40 270 35 320" stroke="url(#g1)" stroke-width="26" fill="none" stroke-linecap="round" opacity="0.85"/>
+              <path d="M215 230 Q260 280 255 320" stroke="url(#g1)" stroke-width="26" fill="none" stroke-linecap="round" opacity="0.85"/>
+              <!-- Hand with scissors -->
+              <circle cx="252" cy="328" r="14" fill="url(#g1)" opacity="0.9"/>
+              <!-- Scissors icon -->
+              <line x1="248" y1="310" x2="265" y2="295" stroke="rgba(245,239,230,0.8)" stroke-width="3" stroke-linecap="round"/>
+              <line x1="255" y1="308" x2="272" y2="293" stroke="rgba(245,239,230,0.8)" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="265" cy="290" r="5" fill="none" stroke="rgba(245,239,230,0.8)" stroke-width="2"/>
+              <circle cx="273" cy="286" r="5" fill="none" stroke="rgba(245,239,230,0.8)" stroke-width="2"/>
+              <!-- Neck -->
+              <rect x="138" y="170" width="24" height="50" rx="12" fill="rgba(201,168,76,0.5)"/>
+              <!-- Head -->
+              <ellipse cx="150" cy="140" rx="52" ry="58" fill="rgba(180,130,70,0.6)"/>
+              <!-- Hair -->
+              <path d="M98 120 Q100 70 150 65 Q200 70 202 120 L195 115 Q185 78 150 75 Q115 78 105 115 Z" fill="url(#g1)" opacity="0.9"/>
+              <!-- Face details -->
+              <ellipse cx="133" cy="135" rx="7" ry="5" fill="rgba(80,40,10,0.6)"/>
+              <ellipse cx="167" cy="135" rx="7" ry="5" fill="rgba(80,40,10,0.6)"/>
+              <path d="M137 158 Q150 168 163 158" stroke="rgba(80,40,10,0.7)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <!-- Beard -->
+              <path d="M118 155 Q110 175 120 185 Q135 195 150 195 Q165 195 180 185 Q190 175 182 155" fill="rgba(100,60,20,0.5)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="barber-info-side">
+          <div class="barber-role">Senior Barber</div>
+          <div class="barber-name">
+            Rizwan
+            <span class="barber-name-last">"The Blade"</span>
+          </div>
+          <p class="barber-tagline">"A haircut is a conversation between the barber and the man he's about to become."</p>
+          <div class="barber-stats">
+            <div class="stat"><div class="stat-number">12+</div><div class="stat-label">Years Exp.</div></div>
+            <div class="stat"><div class="stat-number">4.9★</div><div class="stat-label">Rating</div></div>
+            <div class="stat"><div class="stat-number">5K+</div><div class="stat-label">Clients</div></div>
+          </div>
+          <div class="barber-specialties">
+            <span class="specialty-tag">Fade Master</span>
+            <span class="specialty-tag">Straight Razor</span>
+            <span class="specialty-tag">Skin Fades</span>
+          </div>
+          <button class="barber-book-btn" onclick="document.getElementById('barberSelect').value='Rizwan &quot;The Blade&quot; Malik';document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+            Book Rizwan →
+          </button>
+        </div>
+      </div>
+
+      <!-- Barber 2 -->
+      <div class="barber-slide">
+        <div class="barber-image-side">
+          <div class="barber-image-placeholder">
+            <div class="barber-gradient-bg barber-gradient-2"></div>
+            <div class="barber-number">02</div>
+            <svg class="barber-figure" viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#d4556a;stop-opacity:0.85"/>
+                  <stop offset="100%" style="stop-color:#8b1a1a;stop-opacity:0.7"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="150" cy="500" rx="100" ry="30" fill="rgba(0,0,0,0.3)"/>
+              <rect x="112" y="360" width="26" height="130" rx="13" fill="url(#g2)" opacity="0.8"/>
+              <rect x="162" y="360" width="26" height="130" rx="13" fill="url(#g2)" opacity="0.8"/>
+              <path d="M90 215 L78 365 Q100 378 118 368 L125 278 L150 295 L175 278 L182 368 Q200 378 222 365 L210 215 Z" fill="url(#g2)" opacity="0.85"/>
+              <path d="M138 228 L150 295 L162 228 L155 222 L145 222 Z" fill="rgba(245,239,230,0.35)"/>
+              <path d="M90 225 Q45 265 42 318" stroke="url(#g2)" stroke-width="25" fill="none" stroke-linecap="round" opacity="0.85"/>
+              <path d="M210 225 Q255 275 250 318" stroke="url(#g2)" stroke-width="25" fill="none" stroke-linecap="round" opacity="0.85"/>
+              <!-- Comb in hand -->
+              <rect x="242" y="298" width="4" height="28" rx="2" fill="rgba(245,239,230,0.9)" transform="rotate(-30 244 312)"/>
+              <line x1="240" y1="304" x2="252" y2="298" stroke="rgba(245,239,230,0.7)" stroke-width="1.5"/>
+              <line x1="240" y1="308" x2="252" y2="302" stroke="rgba(245,239,230,0.7)" stroke-width="1.5"/>
+              <line x1="240" y1="312" x2="252" y2="306" stroke="rgba(245,239,230,0.7)" stroke-width="1.5"/>
+              <rect x="136" y="172" width="28" height="46" rx="14" fill="rgba(201,168,76,0.45)"/>
+              <ellipse cx="150" cy="138" rx="54" ry="60" fill="rgba(160,110,60,0.55)"/>
+              <!-- Different hair style - textured top -->
+              <path d="M96 115 Q105 60 150 58 Q195 60 204 115" fill="url(#g2)" opacity="0.9"/>
+              <path d="M104 105 Q108 75 130 72" stroke="rgba(180,60,60,0.6)" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M152 68 Q175 70 196 95" stroke="rgba(180,60,60,0.6)" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <ellipse cx="134" cy="133" rx="8" ry="6" fill="rgba(60,30,10,0.6)"/>
+              <ellipse cx="166" cy="133" rx="8" ry="6" fill="rgba(60,30,10,0.6)"/>
+              <path d="M140 156 Q150 164 160 156" stroke="rgba(60,30,10,0.7)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M120 152 Q112 168 118 180 Q132 192 150 192 Q168 192 182 180 Q188 168 180 152" fill="rgba(80,40,10,0.45)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="barber-info-side">
+          <div class="barber-role">Master Sculptor</div>
+          <div class="barber-name">
+            Kamran
+            <span class="barber-name-last" style="color:var(--red)">"The Sculptor"</span>
+          </div>
+          <p class="barber-tagline">"Style is the way you carry your silence. I just make sure the silence is sharp."</p>
+          <div class="barber-stats">
+            <div class="stat"><div class="stat-number" style="color:var(--red)">8+</div><div class="stat-label">Years Exp.</div></div>
+            <div class="stat"><div class="stat-number" style="color:var(--red)">4.8★</div><div class="stat-label">Rating</div></div>
+            <div class="stat"><div class="stat-number" style="color:var(--red)">3K+</div><div class="stat-label">Clients</div></div>
+          </div>
+          <div class="barber-specialties">
+            <span class="specialty-tag">Beard Shaping</span>
+            <span class="specialty-tag">Color Work</span>
+            <span class="specialty-tag">Textured Cuts</span>
+          </div>
+          <button class="barber-book-btn" style="background:var(--red);color:var(--cream)" onclick="document.getElementById('barberSelect').value='Kamran &quot;The Sculptor&quot; Shah';document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+            Book Kamran →
+          </button>
+        </div>
+      </div>
+
+      <!-- Barber 3 -->
+      <div class="barber-slide">
+        <div class="barber-image-side">
+          <div class="barber-image-placeholder">
+            <div class="barber-gradient-bg barber-gradient-3"></div>
+            <div class="barber-number">03</div>
+            <svg class="barber-figure" viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#7eb3d4;stop-opacity:0.8"/>
+                  <stop offset="100%" style="stop-color:#1a3a5c;stop-opacity:0.7"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="150" cy="500" rx="100" ry="30" fill="rgba(0,0,0,0.3)"/>
+              <rect x="113" y="360" width="27" height="130" rx="13" fill="url(#g3)" opacity="0.8"/>
+              <rect x="160" y="360" width="27" height="130" rx="13" fill="url(#g3)" opacity="0.8"/>
+              <path d="M88 218 L75 368 Q98 380 116 370 L124 280 L150 298 L176 280 L184 370 Q202 380 225 368 L212 218 Z" fill="url(#g3)" opacity="0.85"/>
+              <path d="M137 230 L150 298 L163 230 L155 224 L145 224 Z" fill="rgba(245,239,230,0.3)"/>
+              <path d="M88 228 Q42 272 38 322" stroke="url(#g3)" stroke-width="26" fill="none" stroke-linecap="round" opacity="0.85"/>
+              <path d="M212 228 Q258 272 262 322" stroke="url(#g3)" stroke-width="26" fill="none" stroke-linecap="round" opacity="0.85"/>
+              <!-- Clipper in hand -->
+              <rect x="254" y="305" width="16" height="26" rx="6" fill="rgba(245,239,230,0.8)"/>
+              <rect x="256" y="328" width="12" height="8" rx="2" fill="rgba(200,200,200,0.7)"/>
+              <rect x="136" y="174" width="28" height="48" rx="14" fill="rgba(130,180,210,0.45)"/>
+              <ellipse cx="150" cy="140" rx="53" ry="58" fill="rgba(120,90,60,0.55)"/>
+              <!-- Very short/buzz cut -->
+              <ellipse cx="150" cy="100" rx="52" ry="26" fill="url(#g3)" opacity="0.9"/>
+              <ellipse cx="134" cy="132" rx="8" ry="6" fill="rgba(40,20,5,0.65)"/>
+              <ellipse cx="166" cy="132" rx="8" ry="6" fill="rgba(40,20,5,0.65)"/>
+              <path d="M140 158 Q150 166 160 158" stroke="rgba(40,20,5,0.7)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <!-- Clean shaven -->
+              <path d="M122 150 Q118 162 122 172 Q132 182 150 183 Q168 182 178 172 Q182 162 178 150" fill="rgba(120,80,40,0.2)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="barber-info-side">
+          <div class="barber-role">Creative Director</div>
+          <div class="barber-name">
+            Daniyal
+            <span class="barber-name-last" style="color:#7eb3d4">"The Artist"</span>
+          </div>
+          <p class="barber-tagline">"Every face is a canvas. Every cut is a brushstroke. I don't trim — I create."</p>
+          <div class="barber-stats">
+            <div class="stat"><div class="stat-number" style="color:#7eb3d4">6+</div><div class="stat-label">Years Exp.</div></div>
+            <div class="stat"><div class="stat-number" style="color:#7eb3d4">4.9★</div><div class="stat-label">Rating</div></div>
+            <div class="stat"><div class="stat-number" style="color:#7eb3d4">2K+</div><div class="stat-label">Clients</div></div>
+          </div>
+          <div class="barber-specialties">
+            <span class="specialty-tag">Design Cuts</span>
+            <span class="specialty-tag">Kids Specialist</span>
+            <span class="specialty-tag">Modern Styles</span>
+          </div>
+          <button class="barber-book-btn" style="background:#7eb3d4;color:var(--black)" onclick="document.getElementById('barberSelect').value='Daniyal &quot;The Artist&quot; Mirza';document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+            Book Daniyal →
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /barbers-track -->
+
+    <button class="carousel-arrow carousel-prev" onclick="slideBarber(-1)">←</button>
+    <button class="carousel-arrow carousel-next" onclick="slideBarber(1)">→</button>
+
+    <div class="carousel-dots" id="barberDots">
+      <div class="dot active" onclick="goToBarber(0)"></div>
+      <div class="dot" onclick="goToBarber(1)"></div>
+      <div class="dot" onclick="goToBarber(2)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════ -->
+<section id="testimonials">
+  <div class="testimonials-inner">
+    <div class="section-label reveal">Client Stories</div>
+    <h2 class="section-title reveal reveal-delay-1">What They<br><em>Say</em></h2>
+    <div class="divider reveal reveal-delay-2"></div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Rizwan gave me the cleanest fade of my life. The hot towel shave was next level — I felt like a completely different man walking out. This isn't just a barbershop, it's an experience.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AK</div>
+          <div class="author-info">
+            <div class="author-name">Ali Khan</div>
+            <div class="author-detail">Regular Client · 3 years</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">I drove 45 minutes just for Kamran's beard work. The attention to detail is insane. He remembered exactly how I like my neckline from last time without me saying a word. That's professionalism.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">OM</div>
+          <div class="author-info">
+            <div class="author-name">Omar Malik</div>
+            <div class="author-detail">Weekly Client · 1 year</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Brought my 7-year-old son and was nervous he'd cry. Daniyal was so patient and made it into a game. My son now asks to go to "the cool barbershop" every week. Absolute legends.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">ZA</div>
+          <div class="author-info">
+            <div class="author-name">Zain Ahmed</div>
+            <div class="author-detail">Family Client · 2 years</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">The ambiance alone is worth coming for. Dark wood, the smell of good aftershave, old-school music. It feels like a gentleman's club. The haircut was perfect too — obviously.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">HR</div>
+          <div class="author-info">
+            <div class="author-name">Hassan Raza</div>
+            <div class="author-detail">Monthly Client · 4 years</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Got the Full Package before my wedding. Multiple family members kept asking who did my hair. Rizwan's work held up for days — even through the baraat dance. Highly recommend.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SH</div>
+          <div class="author-info">
+            <div class="author-name">Saad Hussain</div>
+            <div class="author-detail">Special Occasion Client</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">I've tried barbershops in Dubai and Lahore. This place competes easily. The pricing is fair, the quality is exceptional, and the team actually listens. My forever barbershop.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">FQ</div>
+          <div class="author-info">
+            <div class="author-name">Fahad Qureshi</div>
+            <div class="author-detail">VIP Client · 5 years</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">SIGNATURE CUTS</div>
+      <p class="footer-tagline">Where craft meets character. Every visit is a ritual. Every cut is a statement.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="#offers">Services</a></li>
+        <li><a href="#booking">Book Appointment</a></li>
+        <li><a href="#barbers">Our Barbers</a></li>
+        <li><a href="#testimonials">Client Reviews</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Hours</div>
+      <ul class="footer-links">
+        <li><a href="#">Mon–Fri: 10am – 9pm</a></li>
+        <li><a href="#">Saturday: 9am – 8pm</a></li>
+        <li><a href="#">Sunday: 11am – 6pm</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Find Us</div>
+      <ul class="footer-links">
+        <li><a href="#">Main Bazar, Sahiwal</a></li>
+        <li><a href="#">+92 300 1234567</a></li>
+        <li><a href="#">@signaturecuts</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Signature Cuts. All rights reserved.</div>
+    <div class="footer-copy">Crafted with precision ✦</div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+/* ── CURSOR ── */
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function animateCursor() {
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateCursor);
+})();
+document.querySelectorAll('a,button,.book-arrow,.book-select-btn,.testimonial-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); ring.classList.add('hover'); });
+  el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); ring.classList.remove('hover'); });
+});
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ── HERO PARALLAX (fixed background translation) ── */
+const heroParallax = document.getElementById('heroParallax');
+window.addEventListener('scroll', () => {
+  const scroll = window.scrollY;
+  heroParallax.style.transform = `translateY(${scroll * 0.3}px)`;
+});
+
+/* ── HERO CANVAS VIDEO PLAYER ── */
+const heroCanvas = document.getElementById('heroCanvas');
+const heroFallback = document.getElementById('heroFallback');
+const ctx = heroCanvas.getContext('2d');
+const frameCount = 192;
+const images = [];
+let loadedCount = 0;
+let animationFrameId = null;
+let playbackStarted = false;
+let isScrollDriven = false;
+let scrollTimeout = null;
+
+// Preload sequence
+const framePrefix = 'animated videos/veo_3/ezgif-frame-';
+for (let i = 1; i <= frameCount; i++) {
+  const img = new Image();
+  img.src = `${framePrefix}${i.toString().padStart(3, '0')}.jpg`;
+  
+  const onImageLoad = () => {
+    loadedCount++;
+    // Start playback early — after 10 frames, not all 151
+    if (loadedCount >= 10 && !playbackStarted) {
+      playbackStarted = true;
+      startPlayback();
+    }
+  };
+  
+  img.onload = onImageLoad;
+  img.onerror = onImageLoad; // Continue even if frame fails
+  images.push(img);
+}
+
+let frameIndex = 0;
+let lastTime = 0;
+const fps = 24;
+const interval = 1000 / fps;
+
+function resizeCanvas() {
+  const rect = heroCanvas.parentElement.getBoundingClientRect();
+  heroCanvas.width = rect.width;
+  heroCanvas.height = rect.height;
+  drawFrame(); // Draw current frame immediately on resize
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function drawFrame() {
+  const img = images[frameIndex];
+  if (img && img.complete && img.naturalWidth > 0) {
+    const canvasWidth = heroCanvas.width;
+    const canvasHeight = heroCanvas.height;
+    const imgWidth = img.naturalWidth;
+    const imgHeight = img.naturalHeight;
+    
+    // cover fit calculations
+    const scale = Math.max(canvasWidth / imgWidth, canvasHeight / imgHeight);
+    const x = (canvasWidth - imgWidth * scale) / 2;
+    const y = (canvasHeight - imgHeight * scale) / 2;
+    
+    ctx.drawImage(img, x, y, imgWidth * scale, imgHeight * scale);
+  }
+}
+
+function animate(timestamp) {
+  if (isScrollDriven) {
+    animationFrameId = requestAnimationFrame(animate);
+    return;
+  }
+  if (!lastTime) lastTime = timestamp;
+  const elapsed = timestamp - lastTime;
+  
+  if (elapsed >= interval) {
+    drawFrame();
+    frameIndex = (frameIndex + 1) % frameCount;
+    lastTime = timestamp - (elapsed % interval);
+  }
+  
+  animationFrameId = requestAnimationFrame(animate);
+}
+
+// Scroll-driven video: tie scroll position to frame index for cinematic effect
+window.addEventListener('scroll', () => {
+  if (!playbackStarted) return;
+  const scrollY = window.scrollY;
+  const heroH = document.getElementById('hero').offsetHeight;
+  if (scrollY <= heroH * 1.5) {
+    isScrollDriven = true;
+    const progress = Math.min(scrollY / (heroH * 1.2), 1);
+    frameIndex = Math.min(Math.floor(progress * (frameCount - 1)), frameCount - 1);
+    frameIndex = Math.max(0, frameIndex);
+    drawFrame();
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(() => {
+      isScrollDriven = false;
+      lastTime = 0;
+    }, 1500);
+  } else {
+    isScrollDriven = false;
+  }
+}, { passive: true });
+
+function startPlayback() {
+  resizeCanvas();
+  // Fade in canvas
+  heroCanvas.style.opacity = '1';
+  
+  // Fade out fallback scene
+  if (heroFallback) {
+    heroFallback.style.opacity = '0';
+    setTimeout(() => {
+      heroFallback.style.display = 'none';
+    }, 1000);
+  }
+  
+  requestAnimationFrame(animate);
+}
+
+/* ── REVEAL ON SCROLL ── */
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+revealEls.forEach(el => observer.observe(el));
+
+/* Scroll-based fallback for reveal animations */
+function checkReveals() {
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 30 && rect.bottom > 0) {
+      el.classList.add('visible');
+    }
+  });
+}
+window.addEventListener('scroll', checkReveals, { passive: true });
+setTimeout(checkReveals, 200);
+setTimeout(checkReveals, 1000);
+
+/* ── PARALLAX SECTIONS ── */
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  document.querySelectorAll('.section-title').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      const factor = (window.innerHeight - rect.top) / window.innerHeight;
+      el.style.transform = `translateY(${factor * -12}px)`;
+    }
+  });
+});
+
+/* ── BOOK COVER OPEN ── */
+let bookOpen = false;
+document.getElementById('bookCover').addEventListener('click', () => {
+  if (!bookOpen) {
+    document.getElementById('bookCover').classList.add('open');
+    bookOpen = true;
+    document.getElementById('bookCover').querySelector('.book-cover-sub').textContent = 'Open';
+  }
+});
+
+/* ── FLIP BOOK ── */
+let currentPage = 0;
+const totalPages = 6;
+
+function updateBook() {
+  document.querySelectorAll('.page').forEach((p, i) => {
+    p.classList.toggle('active', i === currentPage);
+  });
+  document.getElementById('bookIndicator').textContent = `${currentPage + 1} / ${totalPages}`;
+  if (!bookOpen) {
+    document.getElementById('bookCover').classList.add('open');
+    bookOpen = true;
+  }
+}
+
+function turnPage(dir) {
+  const next = currentPage + dir;
+  if (next < 0 || next >= totalPages) return;
+  const currentEl = document.getElementById(`page-${currentPage}`);
+  currentEl.classList.add(dir > 0 ? 'flipping' : 'flipping-back');
+  setTimeout(() => {
+    currentEl.classList.remove('flipping', 'flipping-back', 'active');
+    currentPage = next;
+    updateBook();
+  }, 400);
+}
+
+/* ── SELECT SERVICE & AUTO-FILL BOOKING ── */
+function selectService(name, price) {
+  const select = document.getElementById('serviceSelect');
+  for (let opt of select.options) {
+    if (opt.text.startsWith(name)) { select.value = opt.value || opt.text; break; }
+  }
+  const group = document.getElementById('selectedServiceGroup');
+  group.style.display = 'flex';
+  document.getElementById('selectedServiceTag').innerHTML = `
+    <div class="selected-service-tag">
+      ✦ ${name} — ${price}
+      <span class="tag-remove" onclick="clearService()">✕</span>
+    </div>`;
+  showToast(`"${name}" selected`, 'Scroll down to complete your booking');
+  setTimeout(() => {
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 600);
+}
+
+function clearService() {
+  document.getElementById('selectedServiceGroup').style.display = 'none';
+  document.getElementById('serviceSelect').value = '';
+}
+
+function showToast(title, msg) {
+  const t = document.getElementById('toast');
+  t.querySelector('.toast-title').textContent = title;
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+/* ── BARBER CAROUSEL ── */
+let currentBarber = 0;
+const totalBarbers = 3;
+
+function slideBarber(dir) {
+  currentBarber = (currentBarber + dir + totalBarbers) % totalBarbers;
+  updateBarberCarousel();
+}
+function goToBarber(i) {
+  currentBarber = i;
+  updateBarberCarousel();
+}
+function updateBarberCarousel() {
+  document.getElementById('barbersTrack').style.transform = `translateX(-${currentBarber * 100}%)`;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === currentBarber));
+}
+
+/* Auto-slide barbers */
+setInterval(() => slideBarber(1), 7000);
+
+/* Touch/swipe for carousel */
+let touchStartX = 0;
+const track = document.getElementById('barbersTrack');
+track.addEventListener('touchstart', e => touchStartX = e.changedTouches[0].screenX, { passive: true });
+track.addEventListener('touchend', e => {
+  const diff = touchStartX - e.changedTouches[0].screenX;
+  if (Math.abs(diff) > 50) slideBarber(diff > 0 ? 1 : -1);
+}, { passive: true });
+
+/* ── BOOKING SUBMIT ── */
+async function submitBooking() {
+  const fname = document.getElementById('fname').value;
+  const lname = document.getElementById('lname') ? document.getElementById('lname').value : '';
+  const phone = document.getElementById('phone').value;
+  const service = document.getElementById('serviceSelect').value;
+  const barber = document.getElementById('barberSelect') ? document.getElementById('barberSelect').value : 'Any Barber';
+  const date = document.getElementById('bdate').value;
+  const notes = document.getElementById('notes') ? document.getElementById('notes').value : '';
+  
+  if (!fname || !phone || !service || !date) {
+    showToast('Missing Fields', 'Please fill in all required fields');
+    return;
+  }
+
+  // Parse price from service string (e.g., "Classic Haircut · Rs. 800")
+  let amount = 0;
+  const priceMatch = service.match(/Rs\.\s*([\d,]+)/);
+  if (priceMatch) {
+    amount = parseInt(priceMatch[1].replace(/,/g, ''), 10);
+  }
+  
+  // Create appointment object matching dashboard structure
+  const newAppt = {
+    id: Date.now().toString(36) + Math.random().toString(36).substr(2),
+    client: (fname + ' ' + lname).trim(),
+    phone: phone,
+    service: service.split('·')[0].trim(),
+    barber: barber,
+    date: date,
+    time: '12:00', // Default time
+    amount: amount.toString(),
+    status: 'pending',
+    notes: notes
+  };
+  
+  // Save to Supabase for dashboard
+  try {
+    const { data, error } = await window.supabaseClient
+      .from('appointments')
+      .insert([newAppt]);
+      
+    if (error) throw error;
+  } catch(e) {
+    console.error('Failed to save appointment to Supabase', e);
+  }
+
+  showToast('Appointment Confirmed! ✦', `${fname}, we'll see you on ${new Date(date).toLocaleDateString('en-PK', {weekday:'long',month:'long',day:'numeric'})}`);
+  document.getElementById('bookingForm').innerHTML = `
+    <div style="grid-column:1/-1;text-align:center;padding:60px 0">
+      <div style="font-family:var(--font-display);font-size:80px;color:var(--gold);line-height:1">✦</div>
+      <div style="font-family:var(--font-display);font-size:40px;letter-spacing:4px;color:var(--cream);margin:16px 0">CONFIRMED</div>
+      <p style="font-family:var(--font-elegant);font-style:italic;font-size:18px;color:var(--cream-dim)">
+        We'll be in touch shortly, ${fname}.<br>Thank you for choosing Signature Cuts.
+      </p>
+    </div>`;
+}
+
+/* ── KEYBOARD NAV for book ── */
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') turnPage(1);
+  if (e.key === 'ArrowLeft') turnPage(-1);
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/supabase-setup.js"></script>
+</body>
+</html>

@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Blades & Brotherhood — Owner Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:       #0d0b08;
+  --surface:  #141209;
+  --surface2: #1c1812;
+  --surface3: #252018;
+  --border:   rgba(201,168,76,0.12);
+  --border2:  rgba(201,168,76,0.22);
+  --gold:     #c9a84c;
+  --gold-l:   #e8c97e;
+  --gold-d:   #7a6030;
+  --cream:    #f5efe6;
+  --cream-d:  #c8b99a;
+  --red:      #c0392b;
+  --green:    #27ae60;
+  --blue:     #2980b9;
+  --text:     #f5efe6;
+  --text-s:   #c8b99a;
+  --text-t:   #7a6b55;
+  --sidebar-w:240px;
+  --ff-disp:  'Bebas Neue',sans-serif;
+  --ff-serif: 'Playfair Display',serif;
+  --ff-body:  'DM Sans',sans-serif;
+}
+html{font-size:14px;overflow-x:hidden;}
+body{background:var(--bg);color:var(--text);font-family:var(--ff-body);min-height:100vh;display:flex;}
+
+/* ═══════════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════════ */
+#sidebar{
+  width:var(--sidebar-w);
+  min-height:100vh;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  position:fixed;top:0;left:0;bottom:0;
+  z-index:100;
+  transition:transform .3s;
+}
+.sidebar-logo{
+  padding:28px 24px 20px;
+  border-bottom:1px solid var(--border);
+}
+.sidebar-logo .logo-main{
+  font-family:var(--ff-disp);
+  font-size:22px;letter-spacing:3px;color:var(--gold);
+  line-height:1;
+}
+.sidebar-logo .logo-sub{
+  font-size:9px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--text-t);margin-top:4px;
+}
+.sidebar-nav{flex:1;padding:16px 0;overflow-y:auto;}
+.nav-section-label{
+  font-size:9px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--text-t);padding:16px 24px 6px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 24px;cursor:pointer;
+  font-size:13px;font-weight:400;color:var(--text-s);
+  border-left:2px solid transparent;
+  transition:all .2s;text-decoration:none;
+  position:relative;
+}
+.nav-item .nav-icon{font-size:16px;width:20px;text-align:center;flex-shrink:0;}
+.nav-item:hover{color:var(--cream);background:rgba(201,168,76,.04);}
+.nav-item.active{
+  color:var(--gold);
+  background:rgba(201,168,76,.07);
+  border-left-color:var(--gold);
+  font-weight:500;
+}
+.nav-badge{
+  margin-left:auto;background:var(--red);color:#fff;
+  border-radius:10px;padding:1px 7px;font-size:10px;font-weight:600;
+}
+.sidebar-footer{
+  padding:16px 24px;border-top:1px solid var(--border);
+  font-size:11px;color:var(--text-t);
+}
+.sidebar-footer strong{display:block;color:var(--text-s);font-size:12px;}
+
+/* ═══════════════════════════════════════════════
+   MAIN AREA
+═══════════════════════════════════════════════ */
+#main{
+  margin-left:var(--sidebar-w);
+  flex:1;min-height:100vh;
+  display:flex;flex-direction:column;
+}
+#topbar{
+  height:60px;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;
+  padding:0 32px;gap:16px;
+  position:sticky;top:0;z-index:50;
+}
+#topbar-title{
+  font-family:var(--ff-disp);
+  font-size:20px;letter-spacing:2px;color:var(--cream);flex:1;
+}
+.topbar-date{font-size:11px;color:var(--text-t);letter-spacing:1px;}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 18px;border:none;cursor:pointer;
+  font-family:var(--ff-body);font-size:12px;font-weight:500;
+  letter-spacing:.5px;transition:all .2s;border-radius:3px;
+}
+.btn-gold{background:var(--gold);color:#0d0b08;}
+.btn-gold:hover{background:var(--gold-l);}
+.btn-ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-d);}
+.btn-ghost:hover{background:rgba(201,168,76,.08);border-color:var(--gold);}
+.btn-danger{background:transparent;color:var(--red);border:1px solid rgba(192,57,43,.3);}
+.btn-danger:hover{background:rgba(192,57,43,.1);}
+.btn-sm{padding:6px 13px;font-size:11px;}
+.btn-icon{padding:8px;width:34px;height:34px;justify-content:center;}
+
+#content{flex:1;padding:32px;}
+
+/* ═══════════════════════════════════════════════
+   PAGES (views)
+═══════════════════════════════════════════════ */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ═══════════════════════════════════════════════
+   STAT CARDS
+═══════════════════════════════════════════════ */
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;margin-bottom:28px;
+}
+.stat-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:22px 24px;
+  position:relative;overflow:hidden;
+}
+.stat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:2px;background:linear-gradient(90deg,var(--gold),transparent);
+}
+.stat-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--text-t);}
+.stat-value{
+  font-family:var(--ff-disp);font-size:42px;
+  letter-spacing:1px;color:var(--cream);line-height:1.1;margin:6px 0 2px;
+}
+.stat-change{font-size:11px;}
+.stat-change.up{color:var(--green);}
+.stat-change.dn{color:var(--red);}
+.stat-icon{
+  position:absolute;right:20px;top:20px;
+  font-size:32px;opacity:.08;
+}
+
+/* ═══════════════════════════════════════════════
+   SECTION HEADER
+═══════════════════════════════════════════════ */
+.section-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:18px;
+}
+.section-hdr h2{
+  font-family:var(--ff-disp);font-size:22px;
+  letter-spacing:2px;color:var(--cream);
+}
+.section-hdr p{font-size:12px;color:var(--text-t);}
+
+/* ═══════════════════════════════════════════════
+   CARDS / PANELS
+═══════════════════════════════════════════════ */
+.panel{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:4px;overflow:hidden;
+}
+.panel-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;border-bottom:1px solid var(--border);
+}
+.panel-header h3{
+  font-family:var(--ff-disp);font-size:16px;
+  letter-spacing:2px;color:var(--cream);
+}
+.panel-body{padding:0;}
+
+/* ═══════════════════════════════════════════════
+   TABLES
+═══════════════════════════════════════════════ */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{
+  font-size:9px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--text-t);padding:11px 20px;
+  border-bottom:1px solid var(--border);text-align:left;
+  background:rgba(201,168,76,.03);font-weight:500;
+}
+.tbl td{
+  padding:13px 20px;border-bottom:1px solid rgba(201,168,76,.06);
+  font-size:13px;color:var(--cream-d);vertical-align:middle;
+}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:rgba(201,168,76,.03);}
+.tbl td .name-primary{color:var(--cream);font-weight:500;font-size:13px;}
+.tbl td .name-secondary{font-size:11px;color:var(--text-t);margin-top:1px;}
+
+.status-pill{
+  display:inline-block;padding:3px 10px;border-radius:2px;
+  font-size:10px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;
+}
+.status-confirmed{background:rgba(39,174,96,.12);color:#2ecc71;border:1px solid rgba(39,174,96,.2);}
+.status-pending{background:rgba(241,196,15,.1);color:#f1c40f;border:1px solid rgba(241,196,15,.2);}
+.status-completed{background:rgba(52,152,219,.1);color:#74b9ff;border:1px solid rgba(52,152,219,.2);}
+.status-cancelled{background:rgba(192,57,43,.1);color:#e74c3c;border:1px solid rgba(192,57,43,.2);}
+.status-vip{background:rgba(201,168,76,.12);color:var(--gold);border:1px solid rgba(201,168,76,.2);}
+.status-regular{background:rgba(255,255,255,.04);color:var(--text-t);border:1px solid rgba(255,255,255,.07);}
+
+/* ═══════════════════════════════════════════════
+   SEARCH & FILTER BAR
+═══════════════════════════════════════════════ */
+.filter-bar{
+  display:flex;gap:10px;align-items:center;
+  margin-bottom:18px;flex-wrap:wrap;
+}
+.search-wrap{position:relative;flex:1;min-width:200px;}
+.search-wrap input{
+  width:100%;background:var(--surface);
+  border:1px solid var(--border);border-radius:3px;
+  padding:9px 14px 9px 36px;
+  font-family:var(--ff-body);font-size:13px;color:var(--cream);
+  outline:none;transition:border-color .2s;
+}
+.search-wrap input:focus{border-color:var(--gold-d);}
+.search-wrap input::placeholder{color:var(--text-t);}
+.search-wrap .s-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--text-t);}
+.filter-select{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:3px;padding:9px 14px;
+  font-family:var(--ff-body);font-size:12px;color:var(--cream-d);
+  outline:none;cursor:pointer;
+}
+.filter-select option{background:var(--surface2);}
+
+/* ═══════════════════════════════════════════════
+   MODAL OVERLAY
+═══════════════════════════════════════════════ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(10,8,5,.85);
+  z-index:500;display:none;align-items:center;justify-content:center;
+  padding:24px;backdrop-filter:blur(4px);
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:4px;width:100%;max-width:560px;
+  max-height:90vh;overflow-y:auto;
+  box-shadow:0 40px 80px rgba(0,0,0,.6);
+  animation:modalIn .25s ease;
+}
+.modal-wide{max-width:720px;}
+@keyframes modalIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.modal-header{
+  padding:22px 28px 18px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.modal-header h3{
+  font-family:var(--ff-disp);font-size:20px;
+  letter-spacing:2px;color:var(--cream);
+}
+.modal-close{
+  background:none;border:none;color:var(--text-t);
+  font-size:20px;cursor:pointer;transition:color .2s;
+  width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+}
+.modal-close:hover{color:var(--cream);}
+.modal-body{padding:24px 28px;}
+.modal-footer{
+  padding:16px 28px;border-top:1px solid var(--border);
+  display:flex;justify-content:flex-end;gap:10px;
+}
+
+/* ═══════════════════════════════════════════════
+   FORM ELEMENTS
+═══════════════════════════════════════════════ */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.form-row.full{grid-template-columns:1fr;}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:0;}
+.form-label{
+  font-size:9px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold-d);font-weight:500;
+}
+.form-input,.form-select,.form-textarea{
+  background:rgba(201,168,76,.04);
+  border:1px solid var(--border);border-radius:3px;
+  padding:10px 14px;font-family:var(--ff-body);
+  font-size:13px;color:var(--cream);outline:none;
+  transition:border-color .2s;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold-d);}
+.form-input::placeholder{color:var(--text-t);}
+.form-select option{background:var(--surface2);}
+.form-textarea{resize:vertical;min-height:80px;}
+.form-hint{font-size:11px;color:var(--text-t);}
+
+/* ═══════════════════════════════════════════════
+   GRID LAYOUTS
+═══════════════════════════════════════════════ */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+
+/* ═══════════════════════════════════════════════
+   SERVICE CARDS (for services page)
+═══════════════════════════════════════════════ */
+.service-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:4px;padding:22px;
+  position:relative;transition:border-color .2s;
+}
+.service-card:hover{border-color:var(--gold-d);}
+.service-card .sc-cat{
+  font-size:9px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold-d);margin-bottom:8px;
+}
+.service-card .sc-name{
+  font-family:var(--ff-disp);font-size:22px;
+  letter-spacing:2px;color:var(--cream);margin-bottom:4px;
+}
+.service-card .sc-price{
+  font-family:var(--ff-disp);font-size:32px;
+  color:var(--gold);letter-spacing:1px;line-height:1;margin-bottom:12px;
+}
+.service-card .sc-price span{font-size:14px;color:var(--text-t);}
+.service-card .sc-desc{font-size:12px;color:var(--text-t);line-height:1.6;margin-bottom:16px;}
+.service-card .sc-actions{display:flex;gap:8px;}
+.sc-active-toggle{
+  position:absolute;top:16px;right:16px;
+  width:36px;height:20px;background:rgba(201,168,76,.2);
+  border-radius:10px;cursor:pointer;transition:background .2s;
+  border:none;
+}
+.sc-active-toggle.on{background:var(--gold);}
+.sc-active-toggle::after{
+  content:'';position:absolute;top:2px;left:2px;
+  width:16px;height:16px;background:#fff;border-radius:50%;
+  transition:transform .2s;
+}
+.sc-active-toggle.on::after{transform:translateX(16px);}
+.sc-badge{
+  display:inline-block;padding:2px 8px;border-radius:2px;
+  font-size:10px;font-weight:500;margin-bottom:10px;
+}
+.sc-badge.active{background:rgba(39,174,96,.12);color:#2ecc71;}
+.sc-badge.inactive{background:rgba(192,57,43,.1);color:#e74c3c;}
+
+/* ═══════════════════════════════════════════════
+   BARBER CARDS
+═══════════════════════════════════════════════ */
+.barber-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:4px;padding:20px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.barber-avatar{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold-d),var(--surface3));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-disp);font-size:20px;color:var(--gold);
+  border:1px solid var(--border2);
+  flex-shrink:0;
+}
+.barber-top{display:flex;align-items:center;gap:14px;}
+.barber-info .b-name{
+  font-family:var(--ff-disp);font-size:18px;
+  letter-spacing:2px;color:var(--cream);
+}
+.barber-info .b-role{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--text-t);}
+.barber-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.b-stat{text-align:center;padding:8px;background:var(--surface2);border-radius:3px;}
+.b-stat .val{font-family:var(--ff-disp);font-size:20px;color:var(--gold);}
+.b-stat .lbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-t);}
+
+/* ═══════════════════════════════════════════════
+   APPOINTMENT CALENDAR (today view)
+═══════════════════════════════════════════════ */
+.time-slots{display:flex;flex-direction:column;gap:4px;padding:12px 20px;}
+.time-slot{
+  display:flex;gap:14px;align-items:stretch;min-height:44px;
+}
+.slot-time{
+  font-size:11px;color:var(--text-t);width:44px;
+  flex-shrink:0;padding-top:4px;letter-spacing:1px;
+}
+.slot-line{width:1px;background:var(--border);flex-shrink:0;position:relative;}
+.slot-line::before{
+  content:'';position:absolute;top:6px;left:-3px;
+  width:7px;height:7px;border-radius:50%;
+  background:var(--surface2);border:1px solid var(--border);
+}
+.slot-content{flex:1;padding-bottom:4px;}
+.appt-block{
+  background:rgba(201,168,76,.07);border:1px solid var(--border2);
+  border-left:3px solid var(--gold);
+  border-radius:2px;padding:8px 12px;cursor:pointer;
+  transition:background .2s;
+}
+.appt-block:hover{background:rgba(201,168,76,.12);}
+.appt-block .ab-client{font-size:13px;font-weight:500;color:var(--cream);}
+.appt-block .ab-service{font-size:11px;color:var(--text-s);}
+.appt-block .ab-barber{font-size:10px;color:var(--text-t);margin-top:2px;}
+.appt-block.pending{border-left-color:#f1c40f;}
+.appt-block.completed{border-left-color:#74b9ff;opacity:.6;}
+.appt-block.cancelled{border-left-color:var(--red);opacity:.5;}
+
+/* ═══════════════════════════════════════════════
+   MINI CHART (revenue sparkline)
+═══════════════════════════════════════════════ */
+.mini-chart{height:60px;display:flex;align-items:flex-end;gap:4px;padding:0 4px;}
+.bar-item{
+  flex:1;border-radius:2px 2px 0 0;background:rgba(201,168,76,.25);
+  transition:height .4s,background .2s;cursor:pointer;min-width:4px;
+}
+.bar-item:hover{background:rgba(201,168,76,.6);}
+.bar-item.today{background:var(--gold);}
+
+/* ═══════════════════════════════════════════════
+   TOAST NOTIFICATION
+═══════════════════════════════════════════════ */
+#toast-container{
+  position:fixed;bottom:28px;right:28px;
+  z-index:9999;display:flex;flex-direction:column;gap:8px;
+}
+.toast-item{
+  background:var(--surface);border:1px solid var(--border2);
+  padding:14px 18px;border-radius:3px;min-width:260px;
+  display:flex;align-items:flex-start;gap:10px;
+  animation:toastIn .25s ease;
+  box-shadow:0 8px 30px rgba(0,0,0,.4);
+}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+.toast-item.toast-success{border-left:3px solid var(--green);}
+.toast-item.toast-error{border-left:3px solid var(--red);}
+.toast-item.toast-info{border-left:3px solid var(--gold);}
+.toast-item .t-title{font-size:12px;font-weight:500;color:var(--cream);}
+.toast-item .t-msg{font-size:11px;color:var(--text-t);}
+
+/* ═══════════════════════════════════════════════
+   CLIENT PROFILE PANEL
+═══════════════════════════════════════════════ */
+.client-profile{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.profile-header{
+  grid-column:1/-1;
+  display:flex;align-items:center;gap:20px;
+  padding:20px;background:var(--surface2);border-radius:4px;
+  border:1px solid var(--border);
+}
+.profile-avatar{
+  width:64px;height:64px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold-d),var(--surface3));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-disp);font-size:26px;color:var(--gold);
+  flex-shrink:0;border:1px solid var(--border2);
+}
+.profile-name{font-family:var(--ff-disp);font-size:26px;letter-spacing:2px;color:var(--cream);}
+.profile-meta{font-size:11px;color:var(--text-t);margin-top:4px;}
+
+/* ═══════════════════════════════════════════════
+   EMPTY STATE
+═══════════════════════════════════════════════ */
+.empty-state{
+  text-align:center;padding:60px 20px;
+  color:var(--text-t);
+}
+.empty-state .es-icon{font-size:40px;margin-bottom:12px;opacity:.3;}
+.empty-state p{font-size:13px;line-height:1.6;}
+
+/* ═══════════════════════════════════════════════
+   TABS
+═══════════════════════════════════════════════ */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:22px;}
+.tab-btn{
+  padding:10px 22px;font-size:12px;font-weight:500;
+  letter-spacing:1px;color:var(--text-t);cursor:pointer;
+  border-bottom:2px solid transparent;transition:all .2s;
+  background:none;border-top:none;border-left:none;border-right:none;
+}
+.tab-btn:hover{color:var(--cream);}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+.tab-pane{display:none;}
+.tab-pane.active{display:block;}
+
+/* ═══════════════════════════════════════════════
+   ANALYTICS
+═══════════════════════════════════════════════ */
+.chart-bars{
+  display:flex;align-items:flex-end;gap:8px;
+  height:160px;padding:0 4px;
+}
+.chart-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.chart-bar{
+  width:100%;border-radius:2px 2px 0 0;
+  background:rgba(201,168,76,.2);
+  transition:height .6s ease;cursor:pointer;
+  position:relative;min-height:4px;
+}
+.chart-bar:hover{background:rgba(201,168,76,.5);}
+.chart-bar-label{font-size:10px;color:var(--text-t);text-align:center;}
+.chart-bar-val{font-size:10px;color:var(--gold);text-align:center;}
+
+/* ═══════════════════════════════════════════════
+   MISC
+═══════════════════════════════════════════════ */
+.divider{height:1px;background:var(--border);margin:20px 0;}
+.text-gold{color:var(--gold);}
+.text-red{color:var(--red);}
+.text-green{color:var(--green);}
+.text-muted{color:var(--text-t);}
+.flex{display:flex;} .flex-1{flex:1;} .gap-2{gap:8px;} .gap-3{gap:12px;} .items-center{align-items:center;}
+.mb-1{margin-bottom:4px;} .mb-2{margin-bottom:8px;} .mb-3{margin-bottom:16px;} .mb-4{margin-bottom:24px;}
+.confirm-del{
+  background:var(--surface2);border:1px solid rgba(192,57,43,.3);
+  border-radius:4px;padding:16px;text-align:center;
+}
+.confirm-del p{font-size:13px;color:var(--text-s);margin-bottom:14px;}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+
+@media(max-width:900px){
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .two-col,.three-col{grid-template-columns:1fr;}
+  #sidebar{transform:translateX(-100%);}
+  #sidebar.open{transform:translateX(0);}
+  #main{margin-left:0;}
+  .form-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     SIDEBAR
+════════════════════════════════════════════ -->
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-main">B&B</div>
+    <div class="logo-sub">Owner Dashboard</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Overview</div>
+    <a class="nav-item active" onclick="showPage('overview',this)">
+      <span class="nav-icon">◈</span> Dashboard
+    </a>
+    <a class="nav-item" onclick="showPage('appointments',this)">
+      <span class="nav-icon">◷</span> Appointments
+      <span class="nav-badge" id="pending-count">0</span>
+    </a>
+
+    <div class="nav-section-label">Management</div>
+    <a class="nav-item" onclick="showPage('clients',this)">
+      <span class="nav-icon">◉</span> Clients
+    </a>
+    <a class="nav-item" onclick="showPage('services',this)">
+      <span class="nav-icon">✦</span> Services & Menu
+    </a>
+    <a class="nav-item" onclick="showPage('barbers',this)">
+      <span class="nav-icon">✂</span> Barbers
+    </a>
+
+    <div class="nav-section-label">Insights</div>
+    <a class="nav-item" onclick="showPage('analytics',this)">
+      <span class="nav-icon">▲</span> Analytics
+    </a>
+    <a class="nav-item" onclick="showPage('settings',this)">
+      <span class="nav-icon">⚙</span> Settings
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <strong id="shop-name-display">Blades & Brotherhood</strong>
+    Sahiwal, Punjab
+  </div>
+</aside>
+
+<!-- ════════════════════════════════════════════
+     MAIN
+════════════════════════════════════════════ -->
+<main id="main">
+  <div id="topbar">
+    <div id="topbar-title">DASHBOARD</div>
+    <div class="topbar-date" id="topbar-date"></div>
+    <button class="btn btn-gold" onclick="openModal('modal-add-appointment')">+ New Appointment</button>
+  </div>
+
+  <div id="content">
+
+    <!-- ══════════════════════════
+         PAGE: OVERVIEW
+    ══════════════════════════ -->
+    <div class="page active" id="page-overview">
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="two-col">
+        <!-- Today's schedule -->
+        <div>
+          <div class="section-hdr">
+            <div><h2>TODAY'S SCHEDULE</h2><p id="today-date-label"></p></div>
+            <button class="btn btn-ghost btn-sm" onclick="showPage('appointments',document.querySelector('[onclick*=appointments]'))">View all →</button>
+          </div>
+          <div class="panel">
+            <div class="time-slots" id="today-schedule"></div>
+          </div>
+        </div>
+        <!-- Revenue + recent -->
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div>
+            <div class="section-hdr"><h2>WEEKLY REVENUE</h2></div>
+            <div class="panel" style="padding:20px;">
+              <div class="chart-bars" id="revenue-chart"></div>
+              <div style="display:flex;justify-content:space-between;margin-top:6px;">
+                <span class="text-muted" style="font-size:10px;">Mon</span>
+                <span class="text-muted" style="font-size:10px;">Sun</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="section-hdr"><h2>RECENT CLIENTS</h2></div>
+            <div class="panel">
+              <table class="tbl" id="recent-clients-tbl"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════
+         PAGE: APPOINTMENTS
+    ══════════════════════════ -->
+    <div class="page" id="page-appointments">
+      <div class="section-hdr">
+        <div><h2>APPOINTMENTS</h2><p>Manage all bookings</p></div>
+        <button class="btn btn-gold" onclick="openModal('modal-add-appointment')">+ Add Appointment</button>
+      </div>
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <span class="s-icon">⌕</span>
+          <input type="text" placeholder="Search client, service, barber…" id="appt-search" oninput="renderAppointments()">
+        </div>
+        <select class="filter-select" id="appt-filter-status" onchange="renderAppointments()">
+          <option value="">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+        <select class="filter-select" id="appt-filter-barber" onchange="renderAppointments()">
+          <option value="">All Barbers</option>
+        </select>
+      </div>
+      <div class="panel">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>#</th><th>Client</th><th>Service</th><th>Barber</th>
+              <th>Date & Time</th><th>Amount</th><th>Status</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="appointments-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════
+         PAGE: CLIENTS
+    ══════════════════════════ -->
+    <div class="page" id="page-clients">
+      <div class="section-hdr">
+        <div><h2>CLIENT RECORDS</h2><p id="client-count-label"></p></div>
+        <button class="btn btn-gold" onclick="openModal('modal-add-client')">+ Add Client</button>
+      </div>
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <span class="s-icon">⌕</span>
+          <input type="text" placeholder="Search by name, phone, or service…" id="client-search" oninput="renderClients()">
+        </div>
+        <select class="filter-select" id="client-filter-type" onchange="renderClients()">
+          <option value="">All Types</option>
+          <option value="vip">VIP</option>
+          <option value="regular">Regular</option>
+        </select>
+      </div>
+      <div class="panel">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Client</th><th>Phone</th><th>Total Visits</th>
+              <th>Last Visit</th><th>Favourite Service</th><th>Total Spent</th><th>Type</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="clients-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════
+         PAGE: SERVICES
+    ══════════════════════════ -->
+    <div class="page" id="page-services">
+      <div class="section-hdr">
+        <div><h2>SERVICES & MENU</h2><p>Edit prices, add/remove services — changes reflect on the website</p></div>
+        <button class="btn btn-gold" onclick="openModal('modal-add-service')">+ New Service</button>
+      </div>
+      <div class="tabs" id="service-tabs">
+        <button class="tab-btn active" onclick="filterServices('all',this)">All Services</button>
+        <button class="tab-btn" onclick="filterServices('haircut',this)">Haircuts</button>
+        <button class="tab-btn" onclick="filterServices('shave',this)">Shaving</button>
+        <button class="tab-btn" onclick="filterServices('beard',this)">Beard</button>
+        <button class="tab-btn" onclick="filterServices('colour',this)">Colour</button>
+        <button class="tab-btn" onclick="filterServices('package',this)">Packages</button>
+        <button class="tab-btn" onclick="filterServices('kids',this)">Kids</button>
+      </div>
+      <div class="three-col" id="services-grid"></div>
+    </div>
+
+    <!-- ══════════════════════════
+         PAGE: BARBERS
+    ══════════════════════════ -->
+    <div class="page" id="page-barbers">
+      <div class="section-hdr">
+        <div><h2>BARBERS</h2><p>Manage your team</p></div>
+        <button class="btn btn-gold" onclick="openModal('modal-add-barber')">+ Add Barber</button>
+      </div>
+      <div class="three-col" id="barbers-grid"></div>
+    </div>
+
+    <!-- ══════════════════════════
+         PAGE: ANALYTICS
+    ══════════════════════════ -->
+    <div class="page" id="page-analytics">
+      <div class="section-hdr"><h2>ANALYTICS</h2><p>Business insights</p></div>
+      <div class="stats-grid" id="analytics-stats"></div>
+      <div class="two-col">
+        <div class="panel" style="padding:24px;">
+          <div class="panel-header" style="padding:0 0 16px;"><h3>TOP SERVICES</h3></div>
+          <div id="top-services-chart"></div>
+        </div>
+        <div class="panel" style="padding:24px;">
+          <div class="panel-header" style="padding:0 0 16px;"><h3>BARBER PERFORMANCE</h3></div>
+          <div id="barber-perf-chart"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════
+         PAGE: SETTINGS
+    ══════════════════════════ -->
+    <div class="page" id="page-settings">
+      <div class="section-hdr"><h2>SHOP SETTINGS</h2></div>
+      <div class="two-col">
+        <div>
+          <div class="panel" style="padding:24px;">
+            <h3 style="font-family:var(--ff-disp);letter-spacing:2px;margin-bottom:20px;">SHOP INFORMATION</h3>
+            <div class="form-group mb-3">
+              <label class="form-label">Shop Name</label>
+              <input class="form-input" id="set-name" placeholder="Blades & Brotherhood">
+            </div>
+            <div class="form-group mb-3">
+              <label class="form-label">Address</label>
+              <input class="form-input" id="set-addr" placeholder="Main Bazar, Sahiwal">
+            </div>
+            <div class="form-group mb-3">
+              <label class="form-label">Phone</label>
+              <input class="form-input" id="set-phone" placeholder="+92 300 0000000">
+            </div>
+            <div class="form-group mb-3">
+              <label class="form-label">Opening Hours</label>
+              <input class="form-input" id="set-hours" placeholder="Mon–Sat: 10am – 9pm">
+            </div>
+            <button class="btn btn-gold" onclick="saveSettings()">Save Changes</button>
+          </div>
+        </div>
+        <div>
+          <div class="panel" style="padding:24px;">
+            <h3 style="font-family:var(--ff-disp);letter-spacing:2px;margin-bottom:20px;">BUSINESS HOURS</h3>
+            <div id="hours-grid"></div>
+            <button class="btn btn-gold" style="margin-top:16px;" onclick="saveHours()">Save Hours</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</main>
+
+<!-- ════════════════════════════════════════════
+     MODALS
+════════════════════════════════════════════ -->
+
+<!-- ADD/EDIT APPOINTMENT -->
+<div class="modal-overlay" id="modal-add-appointment">
+  <div class="modal modal-wide">
+    <div class="modal-header">
+      <h3 id="appt-modal-title">NEW APPOINTMENT</h3>
+      <button class="modal-close" onclick="closeModal('modal-add-appointment')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="appt-edit-id">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Client Name *</label>
+          <input class="form-input" id="appt-client" placeholder="Ahmed Khan" list="client-names-list">
+          <datalist id="client-names-list"></datalist>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input class="form-input" id="appt-phone" placeholder="+92 300 0000000">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Service *</label>
+          <select class="form-select" id="appt-service" onchange="autoFillPrice()"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Barber</label>
+          <select class="form-select" id="appt-barber"></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Date *</label>
+          <input class="form-input" type="date" id="appt-date">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Time *</label>
+          <input class="form-input" type="time" id="appt-time">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Amount (PKR)</label>
+          <input class="form-input" type="number" id="appt-amount" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-select" id="appt-status">
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label class="form-label">Notes</label>
+          <textarea class="form-textarea" id="appt-notes" placeholder="Special requests or notes…"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-add-appointment')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveAppointment()">Save Appointment</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD/EDIT CLIENT -->
+<div class="modal-overlay" id="modal-add-client">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="client-modal-title">ADD CLIENT</h3>
+      <button class="modal-close" onclick="closeModal('modal-add-client')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="client-edit-id">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input class="form-input" id="cl-name" placeholder="Ahmed Khan">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone *</label>
+          <input class="form-input" id="cl-phone" placeholder="+92 300 0000000">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" id="cl-email" placeholder="ahmed@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Client Type</label>
+          <select class="form-select" id="cl-type">
+            <option value="regular">Regular</option>
+            <option value="vip">VIP</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Favourite Service</label>
+          <select class="form-select" id="cl-service"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Preferred Barber</label>
+          <select class="form-select" id="cl-barber"></select>
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label class="form-label">Notes</label>
+          <textarea class="form-textarea" id="cl-notes" placeholder="Preferences, allergies, style notes…"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-add-client')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveClient()">Save Client</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD/EDIT SERVICE -->
+<div class="modal-overlay" id="modal-add-service">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="service-modal-title">NEW SERVICE</h3>
+      <button class="modal-close" onclick="closeModal('modal-add-service')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="svc-edit-id">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Service Name *</label>
+          <input class="form-input" id="svc-name" placeholder="Classic Haircut">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category *</label>
+          <select class="form-select" id="svc-cat">
+            <option value="haircut">Haircut</option>
+            <option value="shave">Shaving</option>
+            <option value="beard">Beard</option>
+            <option value="colour">Colour</option>
+            <option value="package">Package</option>
+            <option value="kids">Kids</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Price (PKR) *</label>
+          <input class="form-input" type="number" id="svc-price" placeholder="800">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Duration (minutes)</label>
+          <input class="form-input" type="number" id="svc-duration" placeholder="30">
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-textarea" id="svc-desc" placeholder="Describe what's included…"></textarea>
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label class="form-label">Included Features (one per line)</label>
+          <textarea class="form-textarea" id="svc-features" placeholder="Hot towel finish&#10;Styling advice&#10;Product applied"></textarea>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-select" id="svc-active">
+            <option value="true">Active (visible on website)</option>
+            <option value="false">Inactive (hidden)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Sort Order</label>
+          <input class="form-input" type="number" id="svc-order" placeholder="1">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-add-service')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveService()">Save Service</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD/EDIT BARBER -->
+<div class="modal-overlay" id="modal-add-barber">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="barber-modal-title">ADD BARBER</h3>
+      <button class="modal-close" onclick="closeModal('modal-add-barber')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="br-edit-id">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input class="form-input" id="br-name" placeholder="Rizwan Malik">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nickname / Title</label>
+          <input class="form-input" id="br-nick" placeholder="The Blade">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Role</label>
+          <select class="form-select" id="br-role">
+            <option>Senior Barber</option>
+            <option>Master Barber</option>
+            <option>Barber</option>
+            <option>Apprentice</option>
+            <option>Creative Director</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Years Experience</label>
+          <input class="form-input" type="number" id="br-exp" placeholder="5">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input class="form-input" id="br-phone" placeholder="+92 300 0000000">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-select" id="br-status">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive / On Leave</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label class="form-label">Specialties (comma separated)</label>
+          <input class="form-input" id="br-specs" placeholder="Fade Master, Straight Razor, Skin Fades">
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label class="form-label">Tagline / Quote</label>
+          <input class="form-input" id="br-quote" placeholder="A haircut is a conversation…">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-add-barber')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveBarber()">Save Barber</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW/EDIT CLIENT PROFILE -->
+<div class="modal-overlay" id="modal-view-client">
+  <div class="modal modal-wide">
+    <div class="modal-header">
+      <h3>CLIENT PROFILE</h3>
+      <button class="modal-close" onclick="closeModal('modal-view-client')">✕</button>
+    </div>
+    <div class="modal-body" id="client-profile-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-view-client')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM -->
+<div class="modal-overlay" id="modal-delete">
+  <div class="modal" style="max-width:380px;">
+    <div class="modal-header">
+      <h3>CONFIRM DELETE</h3>
+      <button class="modal-close" onclick="closeModal('modal-delete')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="confirm-del">
+        <div style="font-size:32px;margin-bottom:8px;">⚠</div>
+        <p id="delete-confirm-msg">Are you sure you want to delete this record?</p>
+        <div style="display:flex;gap:10px;justify-content:center;">
+          <button class="btn btn-ghost btn-sm" onclick="closeModal('modal-delete')">Cancel</button>
+          <button class="btn btn-danger btn-sm" id="delete-confirm-btn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<!-- ════════════════════════════════════════════
+     JAVASCRIPT — APPLICATION ENGINE
+════════════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/supabase-setup.js"></script>
+<script>
+/* ══════════════════════════════════════════
+   DATA STORE (localStorage-backed)
+══════════════════════════════════════════ */
+const DB = {
+  get(key){ try{ return JSON.parse(localStorage.getItem('bb_'+key)||'null'); }catch(e){return null;} },
+  set(key,val){ localStorage.setItem('bb_'+key, JSON.stringify(val)); },
+  update(key,fn){ const v=DB.get(key); DB.set(key,fn(v)); }
+};
+
+/* ── SEED DEFAULT DATA ─────────────────── */
+function seed(){
+  if(!DB.get('seeded')){
+    DB.set('settings',{
+      name:'Blades & Brotherhood',
+      address:'Main Bazar, Sahiwal',
+      phone:'+92 300 1234567',
+      hours:'Mon–Sat: 10am – 9pm, Sun: 11am – 6pm',
+      days:{ Mon:{open:true,from:'10:00',to:'21:00'}, Tue:{open:true,from:'10:00',to:'21:00'},
+             Wed:{open:true,from:'10:00',to:'21:00'}, Thu:{open:true,from:'10:00',to:'21:00'},
+             Fri:{open:true,from:'10:00',to:'21:00'}, Sat:{open:true,from:'09:00',to:'20:00'},
+             Sun:{open:true,from:'11:00',to:'18:00'} }
+    });
+    DB.set('services',[
+      {id:'s1',name:'Classic Haircut',cat:'haircut',price:800,duration:30,desc:'A timeless cut tailored to your face shape.',features:['Consultation & styling advice','Scissor or clipper work','Hot towel finish','Styling product applied'],active:true,order:1},
+      {id:'s2',name:'Royal Shave',cat:'shave',price:600,duration:30,desc:'Traditional straight razor shave with pre-shave oils.',features:['Hot towel preparation','Straight razor technique','Aftershave & moisturiser','Face massage included'],active:true,order:2},
+      {id:'s3',name:'Beard Sculpt',cat:'beard',price:700,duration:25,desc:'Precision beard shaping and detailing.',features:['Shape & line-up','Beard conditioning oil','Neck & cheek cleanup','Defining with straight razor'],active:true,order:3},
+      {id:'s4',name:'The Full Package',cat:'package',price:1800,duration:75,desc:'Haircut + Royal Shave + Beard Sculpt.',features:['Everything in Classic Cut','Everything in Royal Shave','Everything in Beard Sculpt','Complimentary chai ☕'],active:true,order:4},
+      {id:'s5',name:'Hair Color',cat:'colour',price:2500,duration:60,desc:'Professional coloring using premium products.',features:['Consultation & patch test','Premium color brands','Wash & conditioning','Style finish included'],active:true,order:5},
+      {id:'s6',name:'Kids Cut',cat:'kids',price:500,duration:20,desc:'Gentle haircuts for children under 12.',features:['Patient experienced barbers','Any style requested','Fun & relaxed atmosphere','Complimentary candy 🍭'],active:true,order:6},
+    ]);
+    DB.set('barbers',[
+      {id:'b1',name:'Rizwan Malik',nick:'The Blade',role:'Senior Barber',exp:12,phone:'+92 301 1111111',specs:['Fade Master','Straight Razor','Skin Fades'],quote:'A haircut is a conversation between the barber and the man he\'s about to become.',status:'active',clients:5200,rating:4.9},
+      {id:'b2',name:'Kamran Shah',nick:'The Sculptor',role:'Master Barber',exp:8,phone:'+92 302 2222222',specs:['Beard Shaping','Colour Work','Textured Cuts'],quote:'Style is the way you carry your silence. I just make sure the silence is sharp.',status:'active',clients:3100,rating:4.8},
+      {id:'b3',name:'Daniyal Mirza',nick:'The Artist',role:'Creative Director',exp:6,phone:'+92 303 3333333',specs:['Design Cuts','Kids Specialist','Modern Styles'],quote:'Every face is a canvas. Every cut is a brushstroke.',status:'active',clients:2400,rating:4.9},
+    ]);
+    const today = new Date(); const pad=n=>String(n).padStart(2,'0');
+    const td = `${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
+    DB.set('appointments',[
+      {id:'a1',client:'Ali Khan',phone:'+92 311 0000001',service:'s4',barber:'b1',date:td,time:'10:00',amount:1800,status:'confirmed',notes:'Wedding prep'},
+      {id:'a2',client:'Omar Malik',phone:'+92 312 0000002',service:'s3',barber:'b2',date:td,time:'11:00',amount:700,status:'pending',notes:''},
+      {id:'a3',client:'Zain Ahmed',phone:'+92 313 0000003',service:'s6',barber:'b3',date:td,time:'12:00',amount:500,status:'confirmed',notes:'7-year-old son'},
+      {id:'a4',client:'Hassan Raza',phone:'+92 314 0000004',service:'s1',barber:'b1',date:td,time:'14:00',amount:800,status:'completed',notes:''},
+      {id:'a5',client:'Saad Hussain',phone:'+92 315 0000005',service:'s2',barber:'b2',date:td,time:'15:30',amount:600,status:'pending',notes:''},
+      {id:'a6',client:'Fahad Qureshi',phone:'+92 316 0000006',service:'s5',barber:'b3',date:td,time:'16:00',amount:2500,status:'confirmed',notes:'Root touch-up'},
+    ]);
+    DB.set('clients',[
+      {id:'c1',name:'Ali Khan',phone:'+92 311 0000001',email:'',type:'vip',favService:'s4',prefBarber:'b1',visits:24,lastVisit:td,totalSpent:43200,notes:'Wedding client, very regular'},
+      {id:'c2',name:'Omar Malik',phone:'+92 312 0000002',email:'',type:'vip',favService:'s3',prefBarber:'b2',visits:18,lastVisit:td,totalSpent:12600,notes:'Weekly beard appointment'},
+      {id:'c3',name:'Zain Ahmed',phone:'+92 313 0000003',email:'',type:'regular',favService:'s6',prefBarber:'b3',visits:8,lastVisit:td,totalSpent:4000,notes:'Brings son'},
+      {id:'c4',name:'Hassan Raza',phone:'+92 314 0000004',email:'',type:'vip',favService:'s1',prefBarber:'b1',visits:32,lastVisit:td,totalSpent:25600,notes:'Monthly VIP'},
+      {id:'c5',name:'Saad Hussain',phone:'+92 315 0000005',email:'',type:'regular',favService:'s2',prefBarber:'b2',visits:5,lastVisit:td,totalSpent:3000,notes:'Wedding prep client'},
+      {id:'c6',name:'Fahad Qureshi',phone:'+92 316 0000006',email:'',type:'vip',favService:'s5',prefBarber:'b3',visits:12,lastVisit:td,totalSpent:30000,notes:'Dubai returned, high value'},
+    ]);
+    DB.set('seeded',true);
+  }
+}
+
+/* ══════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════ */
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+
+function toast(title, msg, type='info'){
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className=`toast-item toast-${type}`;
+  t.innerHTML=`<div><div class="t-title">${title}</div><div class="t-msg">${msg||''}</div></div>`;
+  c.appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateX(20px)'; t.style.transition='.3s'; setTimeout(()=>t.remove(),300); }, 3000);
+}
+
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(o=>{
+  o.addEventListener('click',e=>{ if(e.target===o) o.classList.remove('open'); });
+});
+
+function getSvc(id){ return (DB.get('services')||[]).find(s=>s.id===id)||{}; }
+function getBarber(id){ return (DB.get('barbers')||[]).find(b=>b.id===id)||{}; }
+function getClient(id){ return (DB.get('clients')||[]).find(c=>c.id===id)||{}; }
+
+function fmtPKR(n){ return 'Rs. '+Number(n).toLocaleString(); }
+
+function fmtDate(d){
+  if(!d) return '—';
+  const dt=new Date(d+'T00:00:00');
+  return dt.toLocaleDateString('en-PK',{day:'2-digit',month:'short',year:'numeric'});
+}
+
+/* ══════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════ */
+function showPage(name, el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  if(el) el.classList.add('active');
+  document.getElementById('topbar-title').textContent = name.toUpperCase().replace('-',' ');
+  // Render page
+  const renders={
+    overview:renderOverview, appointments:renderAppointments,
+    clients:renderClients, services:renderServices,
+    barbers:renderBarbers, analytics:renderAnalytics,
+    settings:renderSettings
+  };
+  if(renders[name]) renders[name]();
+}
+
+/* ══════════════════════════════════════════
+   POPULATE SELECTS (services + barbers in forms)
+══════════════════════════════════════════ */
+function populateSelects(){
+  const svcs = DB.get('services')||[];
+  const brs  = DB.get('barbers')||[];
+  const clients = DB.get('clients')||[];
+
+  // Appointment modal
+  const asSvc = document.getElementById('appt-service');
+  if(asSvc){ asSvc.innerHTML='<option value="">— Select service —</option>'+svcs.map(s=>`<option value="${s.id}">${s.name} — Rs. ${s.price}</option>`).join(''); }
+  const asBr = document.getElementById('appt-barber');
+  if(asBr){ asBr.innerHTML='<option value="">— Any barber —</option>'+brs.filter(b=>b.status==='active').map(b=>`<option value="${b.id}">${b.name}</option>`).join(''); }
+  
+  // Client modal
+  const clSvc = document.getElementById('cl-service');
+  if(clSvc){ clSvc.innerHTML='<option value="">— Choose —</option>'+svcs.map(s=>`<option value="${s.id}">${s.name}</option>`).join(''); }
+  const clBr = document.getElementById('cl-barber');
+  if(clBr){ clBr.innerHTML='<option value="">— Any —</option>'+brs.map(b=>`<option value="${b.id}">${b.name}</option>`).join(''); }
+  
+  // Barber filter in appointments page
+  const afBr = document.getElementById('appt-filter-barber');
+  if(afBr){ afBr.innerHTML='<option value="">All Barbers</option>'+brs.map(b=>`<option value="${b.id}">${b.name}</option>`).join(''); }
+
+  // Client autocomplete in appointment modal
+  const dl = document.getElementById('client-names-list');
+  if(dl){ dl.innerHTML = clients.map(c=>`<option value="${c.name}" data-phone="${c.phone}">`).join(''); }
+}
+
+/* ══════════════════════════════════════════
+   AUTO-FILL PRICE
+══════════════════════════════════════════ */
+function autoFillPrice(){
+  const svcId = document.getElementById('appt-service').value;
+  const svc = getSvc(svcId);
+  if(svc.price) document.getElementById('appt-amount').value = svc.price;
+}
+
+/* ══════════════════════════════════════════
+   OVERVIEW / DASHBOARD
+══════════════════════════════════════════ */
+function renderOverview(){
+  const appts   = DB.get('appointments')||[];
+  const clients = DB.get('clients')||[];
+  const today   = new Date();
+  const td = today.toISOString().split('T')[0];
+
+  const todayAppts = appts.filter(a=>a.date===td);
+  const todayRev   = todayAppts.filter(a=>a.status==='completed').reduce((s,a)=>s+Number(a.amount),0);
+  const pending    = appts.filter(a=>a.status==='pending').length;
+  const totalRev   = appts.filter(a=>a.status==='completed').reduce((s,a)=>s+Number(a.amount),0);
+
+  // Update pending badge
+  document.getElementById('pending-count').textContent = pending;
+  document.getElementById('pending-count').style.display = pending ? 'inline' : 'none';
+
+  // Stats
+  document.getElementById('stats-grid').innerHTML = [
+    {label:"Today's Revenue",value:fmtPKR(todayRev),icon:'₨',change:`${todayAppts.length} appointments today`,up:true},
+    {label:'Total Clients',value:clients.length,icon:'◉',change:`${clients.filter(c=>c.type==='vip').length} VIP clients`,up:true},
+    {label:'Pending Bookings',value:pending,icon:'◷',change:'Needs confirmation',up:false},
+    {label:'Total Revenue',value:fmtPKR(totalRev),icon:'▲',change:'All time',up:true},
+  ].map(s=>`
+    <div class="stat-card">
+      <div class="stat-icon">${s.icon}</div>
+      <div class="stat-label">${s.label}</div>
+      <div class="stat-value">${s.value}</div>
+      <div class="stat-change ${s.up?'up':'dn'}">${s.change}</div>
+    </div>`).join('');
+
+  // Today's schedule
+  const times=['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00'];
+  document.getElementById('today-schedule').innerHTML = times.map(t=>{
+    const slot = todayAppts.filter(a=>a.time===t);
+    return `<div class="time-slot">
+      <div class="slot-time">${t}</div>
+      <div class="slot-line"></div>
+      <div class="slot-content">
+        ${slot.map(a=>`<div class="appt-block ${a.status}" onclick="editAppointment('${a.id}')">
+          <div class="ab-client">${a.client}</div>
+          <div class="ab-service">${getSvc(a.service).name||'Service'}</div>
+          <div class="ab-barber">${getBarber(a.barber).name||'Any barber'} · ${fmtPKR(a.amount)}</div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('today-date-label').textContent = today.toLocaleDateString('en-PK',{weekday:'long',day:'numeric',month:'long'});
+
+  // Weekly revenue chart
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const dayRevs=[4200,3800,5100,2900,6800,9200,7400]; // Simulated weekly
+  const maxR=Math.max(...dayRevs);
+  document.getElementById('revenue-chart').innerHTML = dayRevs.map((v,i)=>`
+    <div class="chart-bar-wrap">
+      <div class="chart-bar-val" style="font-size:9px;color:var(--text-t)">${v>=1000?(v/1000).toFixed(1)+'k':v}</div>
+      <div class="chart-bar ${i===today.getDay()-1?'':''}today" style="height:${Math.max(10,(v/maxR)*130)}px;background:${i===today.getDay()-1||i===5?'var(--gold)':'rgba(201,168,76,.2)'}"></div>
+      <div class="chart-bar-label">${days[i]}</div>
+    </div>`).join('');
+
+  // Recent clients
+  const recent = [...clients].slice(-4).reverse();
+  document.getElementById('recent-clients-tbl').innerHTML = `<tbody>${
+    recent.map(c=>`<tr>
+      <td><div class="name-primary">${c.name}</div><div class="name-secondary">${c.phone}</div></td>
+      <td><span class="status-pill status-${c.type}">${c.type.toUpperCase()}</span></td>
+      <td style="font-size:12px;color:var(--text-t)">${fmtDate(c.lastVisit)}</td>
+    </tr>`).join('')
+  }</tbody>`;
+}
+
+/* ══════════════════════════════════════════
+   APPOINTMENTS
+══════════════════════════════════════════ */
+function renderAppointments(){
+  populateSelects();
+  const appts = DB.get('appointments')||[];
+  const q = (document.getElementById('appt-search')||{}).value||'';
+  const fs = (document.getElementById('appt-filter-status')||{}).value||'';
+  const fb = (document.getElementById('appt-filter-barber')||{}).value||'';
+
+  const filtered = appts.filter(a=>{
+    const svc = getSvc(a.service).name||'';
+    const br  = getBarber(a.barber).name||'';
+    const match = !q || [a.client,a.phone,svc,br].join(' ').toLowerCase().includes(q.toLowerCase());
+    const st = !fs || a.status===fs;
+    const brf = !fb || a.barber===fb;
+    return match&&st&&brf;
+  }).sort((a,b)=>a.date===b.date?(a.time>b.time?1:-1):(a.date>b.date?-1:1));
+
+  document.getElementById('appointments-tbody').innerHTML = filtered.length ? filtered.map((a,i)=>`
+    <tr>
+      <td style="color:var(--text-t);font-size:11px;">#${String(i+1).padStart(3,'0')}</td>
+      <td><div class="name-primary">${a.client}</div><div class="name-secondary">${a.phone}</div></td>
+      <td>${getSvc(a.service).name||'—'}</td>
+      <td>${getBarber(a.barber).name||'Any'}</td>
+      <td><div class="name-primary">${fmtDate(a.date)}</div><div class="name-secondary">${a.time}</div></td>
+      <td class="text-gold">${fmtPKR(a.amount)}</td>
+      <td><span class="status-pill status-${a.status}">${a.status}</span></td>
+      <td>
+        <div class="flex gap-2 items-center">
+          <button class="btn btn-ghost btn-sm btn-icon" title="Edit" onclick="editAppointment('${a.id}')">✎</button>
+          ${a.status!=='completed'?`<button class="btn btn-ghost btn-sm btn-icon" title="Mark Complete" onclick="markComplete('${a.id}')">✓</button>`:''}
+          <button class="btn btn-danger btn-sm btn-icon" title="Delete" onclick="confirmDelete('appointment','${a.id}')">✕</button>
+        </div>
+      </td>
+    </tr>`).join('') : `<tr><td colspan="8"><div class="empty-state"><div class="es-icon">◷</div><p>No appointments found</p></div></td></tr>`;
+}
+
+function editAppointment(id){
+  const a = (DB.get('appointments')||[]).find(x=>x.id===id);
+  if(!a) return;
+  populateSelects();
+  document.getElementById('appt-modal-title').textContent='EDIT APPOINTMENT';
+  document.getElementById('appt-edit-id').value=id;
+  document.getElementById('appt-client').value=a.client;
+  document.getElementById('appt-phone').value=a.phone;
+  document.getElementById('appt-service').value=a.service;
+  document.getElementById('appt-barber').value=a.barber;
+  document.getElementById('appt-date').value=a.date;
+  document.getElementById('appt-time').value=a.time;
+  document.getElementById('appt-amount').value=a.amount;
+  document.getElementById('appt-status').value=a.status;
+  document.getElementById('appt-notes').value=a.notes||'';
+  openModal('modal-add-appointment');
+}
+
+function saveAppointment(){
+  const id   = document.getElementById('appt-edit-id').value;
+  const client = document.getElementById('appt-client').value.trim();
+  const date   = document.getElementById('appt-date').value;
+  const time   = document.getElementById('appt-time').value;
+  const service= document.getElementById('appt-service').value;
+  if(!client||!date||!time||!service){ toast('Missing Fields','Please fill all required fields','error'); return; }
+
+  const obj={
+    id: id||uid(),
+    client, phone:document.getElementById('appt-phone').value,
+    service, barber:document.getElementById('appt-barber').value,
+    date, time,
+    amount:document.getElementById('appt-amount').value||0,
+    status:document.getElementById('appt-status').value,
+    notes:document.getElementById('appt-notes').value,
+  };
+
+  DB.update('appointments', arr=>{
+    arr=arr||[];
+    if(id) return arr.map(a=>a.id===id?obj:a);
+    return [...arr, obj];
+  });
+
+  // Auto-add to clients if new
+  autoAddClient(obj.client, obj.phone, obj.service);
+
+  closeModal('modal-add-appointment');
+  toast(id?'Appointment Updated':'Appointment Added', `${obj.client} — ${fmtDate(obj.date)} at ${obj.time}`, 'success');
+  renderAppointments();
+  renderOverview();
+  document.getElementById('pending-count').textContent = (DB.get('appointments')||[]).filter(a=>a.status==='pending').length;
+}
+
+function autoAddClient(name, phone, svcId){
+  const clients = DB.get('clients')||[];
+  if(!clients.find(c=>c.name.toLowerCase()===name.toLowerCase())){
+    const nc={id:uid(),name,phone,email:'',type:'regular',favService:svcId,prefBarber:'',visits:1,lastVisit:new Date().toISOString().split('T')[0],totalSpent:0,notes:'Auto-added from appointment'};
+    DB.update('clients',arr=>[...(arr||[]),nc]);
+  }
+}
+
+function markComplete(id){
+  DB.update('appointments',arr=>arr.map(a=>a.id===id?{...a,status:'completed'}:a));
+  toast('Marked Complete','Appointment status updated','success');
+  renderAppointments();
+  renderOverview();
+}
+
+/* ══════════════════════════════════════════
+   CLIENTS
+══════════════════════════════════════════ */
+function renderClients(){
+  populateSelects();
+  const clients = DB.get('clients')||[];
+  const q  = (document.getElementById('client-search')||{}).value||'';
+  const ft = (document.getElementById('client-filter-type')||{}).value||'';
+
+  const filtered = clients.filter(c=>{
+    const match = !q || [c.name,c.phone,c.email,getSvc(c.favService).name||''].join(' ').toLowerCase().includes(q.toLowerCase());
+    const tp = !ft || c.type===ft;
+    return match&&tp;
+  });
+
+  document.getElementById('client-count-label').textContent = `${filtered.length} of ${clients.length} clients`;
+
+  document.getElementById('clients-tbody').innerHTML = filtered.length ? filtered.map(c=>`
+    <tr>
+      <td><div class="name-primary" style="cursor:pointer;text-decoration:underline;text-decoration-color:rgba(201,168,76,.3)" onclick="viewClient('${c.id}')">${c.name}</div><div class="name-secondary">${c.email||'—'}</div></td>
+      <td>${c.phone}</td>
+      <td style="text-align:center;">${c.visits}</td>
+      <td>${fmtDate(c.lastVisit)}</td>
+      <td>${getSvc(c.favService).name||'—'}</td>
+      <td class="text-gold">${fmtPKR(c.totalSpent)}</td>
+      <td><span class="status-pill status-${c.type}">${c.type.toUpperCase()}</span></td>
+      <td>
+        <div class="flex gap-2 items-center">
+          <button class="btn btn-ghost btn-sm btn-icon" onclick="editClient('${c.id}')">✎</button>
+          <button class="btn btn-danger btn-sm btn-icon" onclick="confirmDelete('client','${c.id}')">✕</button>
+        </div>
+      </td>
+    </tr>`).join('') : `<tr><td colspan="8"><div class="empty-state"><div class="es-icon">◉</div><p>No clients found</p></div></td></tr>`;
+}
+
+function saveClient(){
+  const id = document.getElementById('client-edit-id').value;
+  const name  = document.getElementById('cl-name').value.trim();
+  const phone = document.getElementById('cl-phone').value.trim();
+  if(!name||!phone){ toast('Missing Fields','Name and phone are required','error'); return; }
+
+  const existing = id ? (DB.get('clients')||[]).find(c=>c.id===id) : {};
+  const obj={
+    id: id||uid(),
+    name, phone,
+    email:document.getElementById('cl-email').value,
+    type:document.getElementById('cl-type').value,
+    favService:document.getElementById('cl-service').value,
+    prefBarber:document.getElementById('cl-barber').value,
+    visits: existing.visits||0,
+    lastVisit: existing.lastVisit||new Date().toISOString().split('T')[0],
+    totalSpent: existing.totalSpent||0,
+    notes:document.getElementById('cl-notes').value,
+  };
+
+  DB.update('clients',arr=>{
+    arr=arr||[];
+    if(id) return arr.map(c=>c.id===id?obj:c);
+    return [...arr,obj];
+  });
+
+  closeModal('modal-add-client');
+  toast(id?'Client Updated':'Client Added',name,'success');
+  renderClients();
+}
+
+function editClient(id){
+  const c=(DB.get('clients')||[]).find(x=>x.id===id); if(!c) return;
+  populateSelects();
+  document.getElementById('client-modal-title').textContent='EDIT CLIENT';
+  document.getElementById('client-edit-id').value=id;
+  document.getElementById('cl-name').value=c.name;
+  document.getElementById('cl-phone').value=c.phone;
+  document.getElementById('cl-email').value=c.email||'';
+  document.getElementById('cl-type').value=c.type;
+  document.getElementById('cl-service').value=c.favService||'';
+  document.getElementById('cl-barber').value=c.prefBarber||'';
+  document.getElementById('cl-notes').value=c.notes||'';
+  openModal('modal-add-client');
+}
+
+function viewClient(id){
+  const c=(DB.get('clients')||[]).find(x=>x.id===id); if(!c) return;
+  const appts=(DB.get('appointments')||[]).filter(a=>a.client===c.name);
+  const initials=c.name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('client-profile-body').innerHTML=`
+    <div class="profile-header">
+      <div class="profile-avatar">${initials}</div>
+      <div>
+        <div class="profile-name">${c.name}</div>
+        <div class="profile-meta">${c.phone} ${c.email?'· '+c.email:''}</div>
+        <div style="margin-top:8px;"><span class="status-pill status-${c.type}">${c.type.toUpperCase()}</span></div>
+      </div>
+      <div style="margin-left:auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center;">
+        ${[['VISITS',c.visits],['SPENT',fmtPKR(c.totalSpent)],['LAST',fmtDate(c.lastVisit)]].map(([l,v])=>`<div class="b-stat"><div class="val" style="font-size:16px;">${v}</div><div class="lbl">${l}</div></div>`).join('')}
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">
+      <div>
+        <div class="form-label mb-2">Preferred Service</div>
+        <div style="font-size:13px;color:var(--cream)">${getSvc(c.favService).name||'—'}</div>
+        <div class="form-label mb-2 mt-3" style="margin-top:12px;">Preferred Barber</div>
+        <div style="font-size:13px;color:var(--cream)">${getBarber(c.prefBarber).name||'Any'}</div>
+        <div class="form-label mb-2" style="margin-top:12px;">Notes</div>
+        <div style="font-size:12px;color:var(--text-s);line-height:1.6">${c.notes||'—'}</div>
+      </div>
+      <div>
+        <div class="form-label mb-2">Appointment History</div>
+        ${appts.length ? appts.sort((a,b)=>b.date>a.date?1:-1).slice(0,5).map(a=>`
+          <div style="padding:8px;border:1px solid var(--border);border-radius:3px;margin-bottom:6px;">
+            <div style="font-size:12px;font-weight:500;color:var(--cream)">${getSvc(a.service).name||'—'}</div>
+            <div style="font-size:11px;color:var(--text-t)">${fmtDate(a.date)} · ${a.time} · <span class="status-pill status-${a.status}" style="padding:1px 6px;font-size:9px;">${a.status}</span></div>
+          </div>`).join('') : '<div class="empty-state" style="padding:20px 0"><p>No appointments yet</p></div>'}
+      </div>
+    </div>`;
+  openModal('modal-view-client');
+}
+
+/* ══════════════════════════════════════════
+   SERVICES
+══════════════════════════════════════════ */
+let activeServiceFilter='all';
+function filterServices(cat, el){
+  activeServiceFilter=cat;
+  document.querySelectorAll('#service-tabs .tab-btn').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  renderServices();
+}
+
+function renderServices(){
+  const svcs = (DB.get('services')||[]).filter(s=>activeServiceFilter==='all'||s.cat===activeServiceFilter).sort((a,b)=>a.order-b.order);
+  document.getElementById('services-grid').innerHTML = svcs.length ? svcs.map(s=>`
+    <div class="service-card">
+      <button class="sc-active-toggle ${s.active?'on':''}" onclick="toggleService('${s.id}')" title="${s.active?'Active — click to deactivate':'Inactive — click to activate'}"></button>
+      <div class="sc-cat">${s.cat.toUpperCase()} · ${s.duration||'?'} min</div>
+      <div class="sc-name">${s.name}</div>
+      <span class="sc-badge ${s.active?'active':'inactive'}">${s.active?'Active on Website':'Hidden'}</span>
+      <div class="sc-price">${fmtPKR(s.price)}<span>PKR</span></div>
+      <div class="sc-desc">${s.desc}</div>
+      <ul style="list-style:none;margin-bottom:16px;">
+        ${(s.features||[]).map(f=>`<li style="font-size:11px;color:var(--text-t);padding:3px 0;border-bottom:1px solid var(--border);">✦ ${f}</li>`).join('')}
+      </ul>
+      <div class="sc-actions">
+        <button class="btn btn-ghost btn-sm" onclick="editService('${s.id}')">✎ Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="confirmDelete('service','${s.id}')">Delete</button>
+      </div>
+    </div>`).join('') : `<div style="grid-column:1/-1"><div class="empty-state"><div class="es-icon">✦</div><p>No services in this category</p></div></div>`;
+}
+
+function toggleService(id){
+  DB.update('services',arr=>arr.map(s=>s.id===id?{...s,active:!s.active}:s));
+  toast('Service Updated','Visibility changed','info');
+  renderServices();
+}
+
+function editService(id){
+  const s=(DB.get('services')||[]).find(x=>x.id===id); if(!s) return;
+  document.getElementById('service-modal-title').textContent='EDIT SERVICE';
+  document.getElementById('svc-edit-id').value=id;
+  document.getElementById('svc-name').value=s.name;
+  document.getElementById('svc-cat').value=s.cat;
+  document.getElementById('svc-price').value=s.price;
+  document.getElementById('svc-duration').value=s.duration||'';
+  document.getElementById('svc-desc').value=s.desc||'';
+  document.getElementById('svc-features').value=(s.features||[]).join('\n');
+  document.getElementById('svc-active').value=String(s.active);
+  document.getElementById('svc-order').value=s.order||'';
+  openModal('modal-add-service');
+}
+
+function saveService(){
+  const id = document.getElementById('svc-edit-id').value;
+  const name  = document.getElementById('svc-name').value.trim();
+  const price = document.getElementById('svc-price').value;
+  if(!name||!price){ toast('Missing Fields','Name and price are required','error'); return; }
+
+  const obj={
+    id:id||uid(), name,
+    cat:document.getElementById('svc-cat').value,
+    price:Number(price),
+    duration:Number(document.getElementById('svc-duration').value)||30,
+    desc:document.getElementById('svc-desc').value,
+    features:document.getElementById('svc-features').value.split('\n').filter(f=>f.trim()),
+    active:document.getElementById('svc-active').value==='true',
+    order:Number(document.getElementById('svc-order').value)||99,
+  };
+
+  DB.update('services',arr=>{
+    arr=arr||[];
+    if(id) return arr.map(s=>s.id===id?obj:s);
+    return [...arr,obj];
+  });
+
+  closeModal('modal-add-service');
+  toast(id?'Service Updated':'Service Added',name,'success');
+  populateSelects();
+  renderServices();
+  // Reset
+  document.getElementById('svc-edit-id').value='';
+}
+
+/* ══════════════════════════════════════════
+   BARBERS
+══════════════════════════════════════════ */
+function renderBarbers(){
+  const brs = DB.get('barbers')||[];
+  const appts = DB.get('appointments')||[];
+  document.getElementById('barbers-grid').innerHTML = brs.map(b=>{
+    const bAppts = appts.filter(a=>a.barber===b.id);
+    const bRev   = bAppts.filter(a=>a.status==='completed').reduce((s,a)=>s+Number(a.amount),0);
+    const initials = b.name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+    return `<div class="barber-card">
+      <div class="barber-top">
+        <div class="barber-avatar">${initials}</div>
+        <div class="barber-info">
+          <div class="b-name">${b.name}</div>
+          <div class="b-role">${b.role} ${b.nick?'· "'+b.nick+'"':''}</div>
+          <span class="status-pill ${b.status==='active'?'status-confirmed':'status-cancelled'}" style="margin-top:4px;display:inline-block;">${b.status.toUpperCase()}</span>
+        </div>
+      </div>
+      <div class="barber-stats">
+        <div class="b-stat"><div class="val">${b.exp}+</div><div class="lbl">Years</div></div>
+        <div class="b-stat"><div class="val">${b.rating||4.8}★</div><div class="lbl">Rating</div></div>
+        <div class="b-stat"><div class="val">${bAppts.length}</div><div class="lbl">Bookings</div></div>
+      </div>
+      <div style="font-size:11px;color:var(--text-t);font-style:italic;line-height:1.5;">"${b.quote||''}"</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin:4px 0;">
+        ${(b.specs||[]).map(s=>`<span style="font-size:10px;padding:2px 8px;border:1px solid var(--border);color:var(--text-t);">${s}</span>`).join('')}
+      </div>
+      <div style="font-size:12px;color:var(--text-t);">Revenue: <span class="text-gold">${fmtPKR(bRev)}</span> · ${b.phone}</div>
+      <div class="flex gap-2" style="margin-top:6px;">
+        <button class="btn btn-ghost btn-sm" onclick="editBarber('${b.id}')">✎ Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="confirmDelete('barber','${b.id}')">Remove</button>
+      </div>
+    </div>`;
+  }).join('') || `<div style="grid-column:1/-1"><div class="empty-state"><div class="es-icon">✂</div><p>No barbers added yet</p></div></div>`;
+}
+
+function editBarber(id){
+  const b=(DB.get('barbers')||[]).find(x=>x.id===id); if(!b) return;
+  document.getElementById('barber-modal-title').textContent='EDIT BARBER';
+  document.getElementById('br-edit-id').value=id;
+  document.getElementById('br-name').value=b.name;
+  document.getElementById('br-nick').value=b.nick||'';
+  document.getElementById('br-role').value=b.role;
+  document.getElementById('br-exp').value=b.exp||'';
+  document.getElementById('br-phone').value=b.phone||'';
+  document.getElementById('br-specs').value=(b.specs||[]).join(', ');
+  document.getElementById('br-quote').value=b.quote||'';
+  document.getElementById('br-status').value=b.status||'active';
+  openModal('modal-add-barber');
+}
+
+function saveBarber(){
+  const id  = document.getElementById('br-edit-id').value;
+  const name = document.getElementById('br-name').value.trim();
+  if(!name){ toast('Missing Fields','Barber name is required','error'); return; }
+
+  const obj={
+    id:id||uid(), name,
+    nick:document.getElementById('br-nick').value,
+    role:document.getElementById('br-role').value,
+    exp:Number(document.getElementById('br-exp').value)||0,
+    phone:document.getElementById('br-phone').value,
+    specs:document.getElementById('br-specs').value.split(',').map(s=>s.trim()).filter(Boolean),
+    quote:document.getElementById('br-quote').value,
+    status:document.getElementById('br-status').value,
+    rating:4.8, clients:0,
+  };
+
+  DB.update('barbers',arr=>{
+    arr=arr||[];
+    if(id) return arr.map(b=>b.id===id?{...b,...obj}:b);
+    return [...arr,obj];
+  });
+
+  closeModal('modal-add-barber');
+  toast(id?'Barber Updated':'Barber Added',name,'success');
+  populateSelects();
+  renderBarbers();
+  document.getElementById('br-edit-id').value='';
+}
+
+/* ══════════════════════════════════════════
+   ANALYTICS
+══════════════════════════════════════════ */
+function renderAnalytics(){
+  const appts  = DB.get('appointments')||[];
+  const clients= DB.get('clients')||[];
+  const svcs   = DB.get('services')||[];
+  const brs    = DB.get('barbers')||[];
+  const done   = appts.filter(a=>a.status==='completed');
+  const totalRev = done.reduce((s,a)=>s+Number(a.amount),0);
+  const avgTicket = done.length ? Math.round(totalRev/done.length) : 0;
+
+  document.getElementById('analytics-stats').innerHTML=[
+    {label:'Total Revenue',value:fmtPKR(totalRev),icon:'₨'},
+    {label:'Completed Appts',value:done.length,icon:'✓'},
+    {label:'Avg. Ticket',value:fmtPKR(avgTicket),icon:'▲'},
+    {label:'Total Clients',value:clients.length,icon:'◉'},
+  ].map(s=>`<div class="stat-card"><div class="stat-icon">${s.icon}</div><div class="stat-label">${s.label}</div><div class="stat-value">${s.value}</div></div>`).join('');
+
+  // Top services chart
+  const svcCounts={};
+  done.forEach(a=>{ svcCounts[a.service]=(svcCounts[a.service]||0)+1; });
+  const topSvcs = svcs.map(s=>({name:s.name,count:svcCounts[s.id]||0})).sort((a,b)=>b.count-a.count).slice(0,6);
+  const maxCount = Math.max(...topSvcs.map(s=>s.count),1);
+  document.getElementById('top-services-chart').innerHTML = topSvcs.map(s=>`
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      <div style="font-size:12px;color:var(--text-s);width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${s.name}</div>
+      <div style="flex:1;height:8px;background:var(--surface3);border-radius:2px;overflow:hidden;">
+        <div style="height:100%;width:${(s.count/maxCount)*100}%;background:var(--gold);border-radius:2px;transition:width .6s;"></div>
+      </div>
+      <div style="font-size:11px;color:var(--gold);width:20px;text-align:right;">${s.count}</div>
+    </div>`).join('');
+
+  // Barber performance
+  const barberRevs={};
+  done.forEach(a=>{ barberRevs[a.barber]=(barberRevs[a.barber]||0)+Number(a.amount); });
+  const maxBRev = Math.max(...brs.map(b=>barberRevs[b.id]||0),1);
+  document.getElementById('barber-perf-chart').innerHTML = brs.map(b=>`
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      <div style="font-size:12px;color:var(--text-s);width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${b.name}</div>
+      <div style="flex:1;height:8px;background:var(--surface3);border-radius:2px;overflow:hidden;">
+        <div style="height:100%;width:${((barberRevs[b.id]||0)/maxBRev)*100}%;background:var(--gold);border-radius:2px;transition:width .6s;"></div>
+      </div>
+      <div style="font-size:11px;color:var(--gold);">${fmtPKR(barberRevs[b.id]||0)}</div>
+    </div>`).join('');
+}
+
+/* ══════════════════════════════════════════
+   SETTINGS
+══════════════════════════════════════════ */
+function renderSettings(){
+  const s=DB.get('settings')||{};
+  document.getElementById('set-name').value=s.name||'';
+  document.getElementById('set-addr').value=s.address||'';
+  document.getElementById('set-phone').value=s.phone||'';
+  document.getElementById('set-hours').value=s.hours||'';
+
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  document.getElementById('hours-grid').innerHTML=days.map(d=>{
+    const dv=(s.days&&s.days[d])||{open:true,from:'10:00',to:'21:00'};
+    return `<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      <div style="width:32px;font-size:12px;color:var(--text-s);">${d}</div>
+      <input type="checkbox" id="day-${d}" ${dv.open?'checked':''} style="cursor:pointer;">
+      <input type="time" id="from-${d}" value="${dv.from}" class="form-input" style="width:100px;padding:6px 8px;font-size:12px;">
+      <span style="font-size:12px;color:var(--text-t);">to</span>
+      <input type="time" id="to-${d}" value="${dv.to}" class="form-input" style="width:100px;padding:6px 8px;font-size:12px;">
+    </div>`;
+  }).join('');
+}
+
+function saveSettings(){
+  const s=DB.get('settings')||{};
+  s.name=document.getElementById('set-name').value;
+  s.address=document.getElementById('set-addr').value;
+  s.phone=document.getElementById('set-phone').value;
+  s.hours=document.getElementById('set-hours').value;
+  DB.set('settings',s);
+  document.getElementById('shop-name-display').textContent=s.name||'Blades & Brotherhood';
+  toast('Settings Saved','Shop information updated','success');
+}
+
+function saveHours(){
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const dayData={};
+  days.forEach(d=>{
+    dayData[d]={
+      open:document.getElementById('day-'+d).checked,
+      from:document.getElementById('from-'+d).value,
+      to:document.getElementById('to-'+d).value,
+    };
+  });
+  DB.update('settings',s=>({...s,days:dayData}));
+  toast('Hours Saved','Business hours updated','success');
+}
+
+/* ══════════════════════════════════════════
+   DELETE
+══════════════════════════════════════════ */
+function confirmDelete(type, id){
+  const msgs={
+    appointment:'This appointment will be permanently removed.',
+    client:'This client record and all their data will be removed.',
+    service:'This service will be removed from the menu and website.',
+    barber:'This barber will be removed from the team.',
+  };
+  document.getElementById('delete-confirm-msg').textContent=msgs[type]||'Delete this record?';
+  const btn=document.getElementById('delete-confirm-btn');
+  btn.onclick=()=>{ doDelete(type,id); closeModal('modal-delete'); };
+  openModal('modal-delete');
+}
+
+function doDelete(type,id){
+  const key={appointment:'appointments',client:'clients',service:'services',barber:'barbers'}[type];
+  DB.update(key,arr=>(arr||[]).filter(x=>x.id!==id));
+  toast('Deleted',type+' removed','info');
+  const renders={appointment:()=>{renderAppointments();renderOverview();},client:renderClients,service:renderServices,barber:()=>{renderBarbers();populateSelects();}};
+  if(renders[type]) renders[type]();
+}
+
+/* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
+function init(){
+  seed();
+  populateSelects();
+
+  // Set today's date in topbar
+  const now=new Date();
+  document.getElementById('topbar-date').textContent=now.toLocaleDateString('en-PK',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+  // Set default date in appointment modal
+  document.getElementById('appt-date').value=now.toISOString().split('T')[0];
+
+  // Reset modal ids on open
+  document.getElementById('modal-add-appointment').addEventListener('click',()=>{});
+
+  // Add appointment — reset form
+  document.querySelector('[onclick="openModal(\'modal-add-appointment\')"]')?.addEventListener('click',()=>{
+    document.getElementById('appt-edit-id').value='';
+    document.getElementById('appt-modal-title').textContent='NEW APPOINTMENT';
+    document.getElementById('appt-client').value='';
+    document.getElementById('appt-phone').value='';
+    document.getElementById('appt-service').value='';
+    document.getElementById('appt-barber').value='';
+    document.getElementById('appt-time').value='';
+    document.getElementById('appt-amount').value='';
+    document.getElementById('appt-status').value='pending';
+    document.getElementById('appt-notes').value='';
+  });
+
+  // Add client — reset form
+  document.querySelectorAll('[onclick*="modal-add-client"]').forEach(btn=>{
+    if(btn.textContent.includes('+')) btn.addEventListener('click',()=>{
+      document.getElementById('client-edit-id').value='';
+      document.getElementById('client-modal-title').textContent='ADD CLIENT';
+      ['cl-name','cl-phone','cl-email','cl-notes'].forEach(id=>document.getElementById(id).value='');
+      document.getElementById('cl-type').value='regular';
+    });
+  });
+
+  // Add service — reset form
+  document.querySelectorAll('[onclick*="modal-add-service"]').forEach(btn=>{
+    if(btn.textContent.includes('+')) btn.addEventListener('click',()=>{
+      document.getElementById('svc-edit-id').value='';
+      document.getElementById('service-modal-title').textContent='NEW SERVICE';
+      ['svc-name','svc-price','svc-duration','svc-desc','svc-features'].forEach(id=>document.getElementById(id).value='');
+      document.getElementById('svc-active').value='true';
+    });
+  });
+
+  // Add barber — reset form
+  document.querySelectorAll('[onclick*="modal-add-barber"]').forEach(btn=>{
+    if(btn.textContent.includes('+')) btn.addEventListener('click',()=>{
+      document.getElementById('br-edit-id').value='';
+      document.getElementById('barber-modal-title').textContent='ADD BARBER';
+      ['br-name','br-nick','br-exp','br-phone','br-specs','br-quote'].forEach(id=>document.getElementById(id).value='');
+    });
+  });
+
+  renderOverview();
+}
+
+init();
+</script>
+</body>
+</html>
